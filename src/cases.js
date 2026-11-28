@@ -17,7 +17,7 @@ export const cases = [
       pathophysiology: 'Follow the main coronary pathway, then use the focused views to explore electrical effects, pump failure and shock, LV failure and pulmonary edema, thromboembolism, mechanical complications, and clinical links. Select a node to see the mechanism and what it leads to.',
       diagnostics: 'Review the role of the 12-lead ECG, cardiac biomarkers, coronary angiography, and echocardiography. Connect each investigation to the evolving myocardial injury without assuming patient-specific results.',
       medications: 'Study treatment by target: antiplatelets, anticoagulation, reperfusion, anti-ischemic therapy, rhythm management, shock support, pulmonary edema management, and post-MI remodeling / secondary prevention. These are study notes, not patient-specific orders.',
-      ncp: 'Use the editable seven-column template to build a patient-specific plan. Support the diagnosis with actual assessment cues, set measurable short- and long-term goals, align each intervention with its rationale, and evaluate the actual response.',
+      ncp: 'Review general nursing care plans for acute ischemic pain, cardiac function risk, tissue perfusion, and anxiety. Adapt each plan to the patient assessment and current care orders.',
     }
   },
   {
@@ -38,7 +38,7 @@ export const cases = [
       pathophysiology: 'Compare the chronic bronchitis and emphysema branches, then follow their convergence at expiratory airflow limitation. Explore the separate secretion-retention and air-trapping branches through V/Q mismatch, hypoxemia, hypercapnia, and respiratory acidosis.',
       diagnostics: 'Review spirometry, pulse oximetry, ABGs, chest X-ray, cardinal exacerbation changes, and severe warning features. No patient-specific SpO2, ABG, spirometry, or imaging results are assumed.',
       medications: 'Separate acute bronchodilation, systemic corticosteroids, antibiotics when indicated, oxygen, ventilatory support, maintenance LABA / LAMA therapy, selected ICS + LABA combinations, and roflumilast prevention. These are study notes, not patient-specific orders.',
-      ncp: 'Use the editable seven-column plan with the three provisional COPD diagnosis links from the reviewed map: Impaired Gas Exchange, Ineffective Airway Clearance, and Ineffective Breathing Pattern. Final selection and prioritization must be supported by actual patient assessment findings.',
+      ncp: 'Review general nursing care plans for impaired gas exchange, impaired airway clearance, regimen management, and activity intolerance. Adapt each plan to the patient assessment and current care orders.',
     }
   }
 ];
