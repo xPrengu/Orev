@@ -11,11 +11,27 @@ function midpoint(a, b) {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
-export default function ImagePanZoom({ src, alt, onError, fullScreen = false, hotspots = [], coordinateWidth, coordinateHeight, onSelectHotspot }) {
+export default function ImagePanZoom({
+  src,
+  alt,
+  onError,
+  fullScreen = false,
+  hotspots = [],
+  coordinateWidth,
+  coordinateHeight,
+  onSelectHotspot
+}) {
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
   const gesture = useRef(null);
-  const current = useRef({ zoom: 1, offset: { x: 0, y: 0 }, fitScale: 1 });
+  const lastViewport = useRef(null);
+  const current = useRef({
+    zoom: 1,
+    offset: { x: 0, y: 0 },
+    fitScale: 1,
+    initialized: false
+  });
+
   const [imageSize, setImageSize] = useState(null);
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
   const [fitScale, setFitScale] = useState(1);
@@ -24,6 +40,7 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
 
   const fit = useCallback((size = imageSize, viewport = viewportSize) => {
     if (!size?.width || !size?.height || !viewport.width || !viewport.height) return;
+
     const nextFit = Math.min(viewport.width / size.width, viewport.height / size.height);
     const renderedWidth = size.width * nextFit;
     const renderedHeight = size.height * nextFit;
@@ -31,29 +48,98 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
       x: (viewport.width - renderedWidth) / 2,
       y: (viewport.height - renderedHeight) / 2
     };
-    current.current = { zoom: 1, offset: nextOffset, fitScale: nextFit };
+
+    current.current = {
+      zoom: 1,
+      offset: nextOffset,
+      fitScale: nextFit,
+      initialized: true
+    };
+    lastViewport.current = { ...viewport };
     setFitScale(nextFit);
     setZoom(1);
     setOffset(nextOffset);
   }, [imageSize, viewportSize]);
 
+  // Only update the observed dimensions when they actually change.
   useEffect(() => {
     const element = viewportRef.current;
-    if (!element) return;
-    const measure = () => setViewportSize({ width: element.clientWidth, height: element.clientHeight });
+    if (!element) return undefined;
+
+    const measure = () => {
+      const next = { width: element.clientWidth, height: element.clientHeight };
+      setViewportSize((previous) => (
+        previous.width === next.width && previous.height === next.height ? previous : next
+      ));
+    };
+
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
+  // Initial sizing fits the image once. Later resizes preserve the current
+  // image scale and the point located at the center of the viewport.
   useEffect(() => {
-    if (imageSize && viewportSize.width && viewportSize.height) fit(imageSize, viewportSize);
-  }, [imageSize, viewportSize, fit]);
+    if (!imageSize?.width || !imageSize?.height || !viewportSize.width || !viewportSize.height) return;
+
+    const nextFit = Math.min(
+      viewportSize.width / imageSize.width,
+      viewportSize.height / imageSize.height
+    );
+
+    if (!current.current.initialized) {
+      fit(imageSize, viewportSize);
+      return;
+    }
+
+    const previousViewport = lastViewport.current;
+    if (
+      previousViewport &&
+      previousViewport.width === viewportSize.width &&
+      previousViewport.height === viewportSize.height
+    ) {
+      return;
+    }
+
+    const oldState = current.current;
+    const oldAbsoluteScale = oldState.fitScale * oldState.zoom;
+    const oldCenter = previousViewport
+      ? { x: previousViewport.width / 2, y: previousViewport.height / 2 }
+      : { x: viewportSize.width / 2, y: viewportSize.height / 2 };
+    const imagePointAtCenter = {
+      x: (oldCenter.x - oldState.offset.x) / oldAbsoluteScale,
+      y: (oldCenter.y - oldState.offset.y) / oldAbsoluteScale
+    };
+
+    // Preserve the actual zoom in screen pixels instead of resetting to fit.
+    const nextZoom = clamp(oldAbsoluteScale / nextFit, 0.25, 12);
+    const nextAbsoluteScale = nextFit * nextZoom;
+    const nextOffset = {
+      x: viewportSize.width / 2 - imagePointAtCenter.x * nextAbsoluteScale,
+      y: viewportSize.height / 2 - imagePointAtCenter.y * nextAbsoluteScale
+    };
+
+    current.current = {
+      zoom: nextZoom,
+      offset: nextOffset,
+      fitScale: nextFit,
+      initialized: true
+    };
+    lastViewport.current = { ...viewportSize };
+    setFitScale(nextFit);
+    setZoom(nextZoom);
+    setOffset(nextOffset);
+  }, [fit, imageSize, viewportSize]);
 
   const setView = (nextZoom, nextOffset) => {
     const safeZoom = clamp(nextZoom, 0.25, 12);
-    current.current = { ...current.current, zoom: safeZoom, offset: nextOffset };
+    current.current = {
+      ...current.current,
+      zoom: safeZoom,
+      offset: nextOffset
+    };
     setZoom(safeZoom);
     setOffset(nextOffset);
   };
@@ -84,15 +170,16 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture?.(event.pointerId);
+
     const point = pointerPosition(event);
     pointers.current.set(event.pointerId, point);
 
     if (pointers.current.size >= 2) {
-      const pts = [...pointers.current.values()].slice(0, 2);
+      const points = [...pointers.current.values()].slice(0, 2);
       gesture.current = {
         type: 'pinch',
-        distance: Math.max(1, distance(pts[0], pts[1])),
-        midpoint: midpoint(pts[0], pts[1]),
+        distance: Math.max(1, distance(points[0], points[1])),
+        midpoint: midpoint(points[0], points[1]),
         zoom: current.current.zoom,
         offset: { ...current.current.offset }
       };
@@ -108,14 +195,19 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
   const handlePointerMove = (event) => {
     if (!pointers.current.has(event.pointerId)) return;
     event.preventDefault();
+
     const point = pointerPosition(event);
     pointers.current.set(event.pointerId, point);
 
     if (pointers.current.size >= 2 && gesture.current?.type === 'pinch') {
-      const pts = [...pointers.current.values()].slice(0, 2);
-      const nextDistance = Math.max(1, distance(pts[0], pts[1]));
-      const nextMidpoint = midpoint(pts[0], pts[1]);
-      const nextZoom = clamp(gesture.current.zoom * (nextDistance / gesture.current.distance), 0.25, 12);
+      const points = [...pointers.current.values()].slice(0, 2);
+      const nextDistance = Math.max(1, distance(points[0], points[1]));
+      const nextMidpoint = midpoint(points[0], points[1]);
+      const nextZoom = clamp(
+        gesture.current.zoom * (nextDistance / gesture.current.distance),
+        0.25,
+        12
+      );
       const ratio = nextZoom / gesture.current.zoom;
       const nextOffset = {
         x: nextMidpoint.x - (gesture.current.midpoint.x - gesture.current.offset.x) * ratio,
@@ -137,6 +229,7 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
   const handlePointerEnd = (event) => {
     pointers.current.delete(event.pointerId);
     const remaining = [...pointers.current.values()];
+
     if (remaining.length === 1) {
       gesture.current = {
         type: 'drag',
@@ -172,60 +265,75 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
         role="region"
         aria-label={alt + '. Use the mouse wheel or pinch to zoom, drag to pan, or select a node for its explanation.'}
       >
+        {imageSize && (
+          <div
+            className="image-panzoom-artwork"
+            style={{
+              width: renderedWidth,
+              height: renderedHeight,
+              transform
+            }}
+          >
+            <img
+              src={src}
+              alt={alt}
+              draggable="false"
+              onLoad={(event) => setImageSize({
+                width: event.currentTarget.naturalWidth,
+                height: event.currentTarget.naturalHeight
+              })}
+              onError={onError}
+            />
+            {coordinateWidth && coordinateHeight && hotspots.length > 0 && (
+              <svg
+                className="image-panzoom-hotspot-layer"
+                width="100%"
+                height="100%"
+                viewBox={'0 0 ' + coordinateWidth + ' ' + coordinateHeight}
+                preserveAspectRatio="none"
+                aria-label="Clickable regions for the original FigJam nodes"
+              >
+                {hotspots.map((hotspot) => (
+                  <rect
+                    key={hotspot.nodeId}
+                    className="image-panzoom-hotspot"
+                    x={hotspot.x}
+                    y={hotspot.y}
+                    width={hotspot.width}
+                    height={hotspot.height}
+                    role="button"
+                    tabIndex="0"
+                    aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onSelectHotspot?.(hotspot.nodeId);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        onSelectHotspot?.(hotspot.nodeId);
+                      }
+                    }}
+                  >
+                    <title>{hotspot.label || hotspot.nodeId}</title>
+                  </rect>
+                ))}
+              </svg>
+            )}
+          </div>
+        )}
         <img
+          className="image-panzoom-loader-image"
           src={src}
-          alt={alt}
+          alt=""
+          aria-hidden="true"
           draggable="false"
           onLoad={(event) => setImageSize({
             width: event.currentTarget.naturalWidth,
             height: event.currentTarget.naturalHeight
           })}
           onError={onError}
-          style={{
-            width: renderedWidth || 'auto',
-            height: renderedHeight || 'auto',
-            transform,
-            opacity: imageSize ? 1 : 0
-          }}
         />
-        {imageSize && coordinateWidth && coordinateHeight && hotspots.length > 0 && (
-          <svg
-            className="image-panzoom-hotspot-layer"
-            width={renderedWidth}
-            height={renderedHeight}
-            viewBox={'0 0 ' + coordinateWidth + ' ' + coordinateHeight}
-            preserveAspectRatio="none"
-            style={{ transform }}
-            aria-label="Clickable regions for the original FigJam nodes"
-          >
-            {hotspots.map((hotspot) => (
-              <rect
-                key={hotspot.nodeId}
-                className="image-panzoom-hotspot"
-                x={hotspot.x}
-                y={hotspot.y}
-                width={hotspot.width}
-                height={hotspot.height}
-                role="button"
-                tabIndex="0"
-                aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onSelectHotspot?.(hotspot.nodeId);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelectHotspot?.(hotspot.nodeId);
-                  }
-                }}
-              >
-                <title>{hotspot.label || hotspot.nodeId}</title>
-              </rect>
-            ))}
-          </svg>
-        )}
         {!imageSize && <div className="image-panzoom-loading">Loading original board image…</div>}
       </div>
       <div className="image-panzoom-controls" role="group" aria-label="Image zoom controls">
