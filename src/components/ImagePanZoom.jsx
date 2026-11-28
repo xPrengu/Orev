@@ -236,7 +236,7 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
         <button type="button" onClick={() => fit()} aria-label="Fit image to screen" title="Fit image to screen"><Maximize2 size={15}/></button>
         <button type="button" onClick={() => fit()} aria-label="Reset zoom" title="Reset zoom"><RotateCcw size={15}/></button>
       </div>
-      <div className="image-panzoom-hint">Scroll or pinch to zoom · Drag to move · Double-click to fit</div>
+      <div className="image-panzoom-hint">Select a node for its explanation · Scroll or pinch to zoom · Drag to move · Double-click to fit</div>
     </div>
   );
 }
