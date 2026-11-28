@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, ClipboardList, Info } from 'lucide-react';
 import { nursingCarePlans } from '../data/nursingCarePlans.js';
 
@@ -114,7 +114,10 @@ function CarePlanCard({ plan, expanded, onToggle }) {
 export default function NCPReferenceLibrary({ caseId }) {
   const plans = nursingCarePlans[caseId] || [];
   const [expandedId, setExpandedId] = useState(plans[0]?.id || null);
-  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    setExpandedId(plans[0]?.id || null);
+  }, [caseId]);
 
   const visiblePlans = useMemo(() => plans, [caseId]);
   if (!visiblePlans.length) {
