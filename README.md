@@ -4,10 +4,10 @@ A public, mobile-friendly learning library for the 13 OREV medical-surgical nurs
 
 ## Current learning features
 
-- **MI and COPD pathophysiology maps:** interactive, grouped diagrams based on the reviewed FigJam maps. Pan and zoom across the concept map, select a node for its explanation, and switch between focused pathway views and the full map.
+- **MI and COPD pathophysiology maps:** interactive, grouped diagrams based on the reviewed FigJam nodes and links. Pan and zoom, select nodes for explanations, switch to a generated static JPG preview, and open each public FigJam board. A full-screen control is included.
 - **Diagnostics:** expandable test summaries describing purpose, important findings, and interpretation.
 - **Medications and treatment:** expandable study notes explaining treatment targets, examples from the reviewed case maps, and important monitoring points. This is not a prescription or dosing guide.
-- **Nursing Care Plan:** an editable seven-column workspace matching the supplied NCP template: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Interventions are separated into Independent, Dependent, and Collaborative, with corresponding rationale fields.
+- **Nursing Care Plan:** a prewritten general care-plan library displayed in the seven-column format from the supplied NCP template: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Interventions are grouped into Independent, Dependent, and Collaborative, with paired rationales.
 - **Case library:** 13 OREV cases are catalogued. MI and COPD have learning content; the other 11 are marked as awaiting content.
 - **Build validation:** GitHub Actions runs dependency installation and a production Vite build on pushes to `main` and on pull requests.
 
@@ -32,7 +32,8 @@ For a Vite build, use:
 - The MI and COPD pathway nodes and links are transcribed from the reviewed FigJam source boards and expanded with node explanations.
 - Case learning content is based on the assigned Brunner & Suddarth, 15th edition excerpts and the reviewed case maps.
 - The NCP builder follows the seven-column organization in the supplied NCP PDF. It does not seed patient information or pre-complete a diagnosis.
-- Patient-specific data must come from the actual case assessment. Do not enter names, birth dates, hospital numbers, or other identifiable details in the public website.
+- General NCPs are learning references and must be individualized to the actual patient assessment and current orders. Do not enter names, birth dates, hospital numbers, or other identifiable details in the public website.
+- Light, dark, and system appearance choices are available in Settings; the preferred pathophysiology display and reduced-motion option are stored in the browser.
 
 ## Academic and privacy note
 
