@@ -265,75 +265,61 @@ export default function ImagePanZoom({
         role="region"
         aria-label={alt + '. Use the mouse wheel or pinch to zoom, drag to pan, or select a node for its explanation.'}
       >
-        {imageSize && (
-          <div
-            className="image-panzoom-artwork"
-            style={{
-              width: renderedWidth,
-              height: renderedHeight,
-              transform
-            }}
-          >
-            <img
-              src={src}
-              alt={alt}
-              draggable="false"
-              onLoad={(event) => setImageSize({
-                width: event.currentTarget.naturalWidth,
-                height: event.currentTarget.naturalHeight
-              })}
-              onError={onError}
-            />
-            {coordinateWidth && coordinateHeight && hotspots.length > 0 && (
-              <svg
-                className="image-panzoom-hotspot-layer"
-                width="100%"
-                height="100%"
-                viewBox={'0 0 ' + coordinateWidth + ' ' + coordinateHeight}
-                preserveAspectRatio="none"
-                aria-label="Clickable regions for the original FigJam nodes"
-              >
-                {hotspots.map((hotspot) => (
-                  <rect
-                    key={hotspot.nodeId}
-                    className="image-panzoom-hotspot"
-                    x={hotspot.x}
-                    y={hotspot.y}
-                    width={hotspot.width}
-                    height={hotspot.height}
-                    role="button"
-                    tabIndex="0"
-                    aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
-                    onClick={(event) => {
-                      event.stopPropagation();
+        <div
+          className="image-panzoom-artwork"
+          style={imageSize ? {
+            width: renderedWidth,
+            height: renderedHeight,
+            transform
+          } : undefined}
+        >
+          <img
+            src={src}
+            alt={alt}
+            draggable="false"
+            onLoad={(event) => setImageSize({
+              width: event.currentTarget.naturalWidth,
+              height: event.currentTarget.naturalHeight
+            })}
+            onError={onError}
+          />
+          {imageSize && coordinateWidth && coordinateHeight && hotspots.length > 0 && (
+            <svg
+              className="image-panzoom-hotspot-layer"
+              width="100%"
+              height="100%"
+              viewBox={'0 0 ' + coordinateWidth + ' ' + coordinateHeight}
+              preserveAspectRatio="none"
+              aria-label="Clickable regions for the original FigJam nodes"
+            >
+              {hotspots.map((hotspot) => (
+                <rect
+                  key={hotspot.nodeId}
+                  className="image-panzoom-hotspot"
+                  x={hotspot.x}
+                  y={hotspot.y}
+                  width={hotspot.width}
+                  height={hotspot.height}
+                  role="button"
+                  tabIndex="0"
+                  aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onSelectHotspot?.(hotspot.nodeId);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
                       onSelectHotspot?.(hotspot.nodeId);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        onSelectHotspot?.(hotspot.nodeId);
-                      }
-                    }}
-                  >
-                    <title>{hotspot.label || hotspot.nodeId}</title>
-                  </rect>
-                ))}
-              </svg>
-            )}
-          </div>
-        )}
-        <img
-          className="image-panzoom-loader-image"
-          src={src}
-          alt=""
-          aria-hidden="true"
-          draggable="false"
-          onLoad={(event) => setImageSize({
-            width: event.currentTarget.naturalWidth,
-            height: event.currentTarget.naturalHeight
-          })}
-          onError={onError}
-        />
+                    }
+                  }}
+                >
+                  <title>{hotspot.label || hotspot.nodeId}</title>
+                </rect>
+              ))}
+            </svg>
+          )}
+        </div>
         {!imageSize && <div className="image-panzoom-loading">Loading original board image…</div>}
       </div>
       <div className="image-panzoom-controls" role="group" aria-label="Image zoom controls">
