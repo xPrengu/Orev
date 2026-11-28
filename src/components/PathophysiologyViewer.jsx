@@ -7,6 +7,7 @@ import {
   Network, Search, X
 } from 'lucide-react';
 import { getMapGroup, getMapNode, pathophysiologyMaps } from '../data/pathophysiology.js';
+import { figjamHotspots } from '../data/figjamHotspots.js';
 import ImagePanZoom from './ImagePanZoom.jsx';
 
 const kindLabels = {
@@ -62,6 +63,11 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
   const [fallbackFullScreen, setFallbackFullScreen] = useState(false);
 
   const staticImageUrl = staticImageByCase[caseId];
+  const imageMap = figjamHotspots[caseId];
+  const imageHotspots = useMemo(() => (imageMap?.hotspots || []).map((hotspot) => ({
+    ...hotspot,
+    label: getMapNode(caseId, hotspot.nodeId)?.title || hotspot.nodeId
+  })), [caseId, imageMap]);
 
   useEffect(() => {
     setGroupId(map?.defaultGroup || 'all');
@@ -141,11 +147,11 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
   );
 
   useEffect(() => {
-    if (!visibleIds.has(selectedId)) {
+    if (displayMode === 'interactive' && !visibleIds.has(selectedId)) {
       const preferred = filteredNodes.find((node) => node.id === (caseId === 'mi' ? 'ISCHEMIA' : 'EXACERBATION'));
       setSelectedId(preferred?.id || filteredNodes[0]?.id || null);
     }
-  }, [caseId, filteredNodes, selectedId, visibleIds]);
+  }, [caseId, displayMode, filteredNodes, selectedId, visibleIds]);
 
   const selectedNode = selectedId ? getMapNode(caseId, selectedId) : null;
   const groups = map?.groups || [];
@@ -174,7 +180,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
         </label>
         <div className="patho-display-switch" role="group" aria-label="Diagram display">
           <button type="button" className={displayMode === 'interactive' ? 'active' : ''} onClick={() => setDisplayMode('interactive')}><Network size={14}/>Interactive</button>
-          <button type="button" className={displayMode === 'image' ? 'active' : ''} onClick={() => setDisplayMode('image')}><ImageIcon size={14}/>Original JPG</button>
+          <button type="button" className={displayMode === 'image' ? 'active' : ''} onClick={() => { setSelectedId(null); setDisplayMode('image'); }}><ImageIcon size={14}/>Original JPG</button>
         </div>
         <a className="patho-source-link" href={sourceUrl} target="_blank" rel="noreferrer">Public FigJam <ExternalLink size={13}/></a>
         <button className="patho-fullscreen-btn" type="button" onClick={toggleFullScreen}>{isFullScreen ? <Minimize2 size={15}/> : <Maximize2 size={15}/>}<span>{isFullScreen ? 'Exit full screen' : 'Full screen'}</span></button>
@@ -223,20 +229,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
             )}
           </div>
           <div className="patho-interaction-hint"><Info size={14}/>Select a node to read its explanation. Drag the canvas to pan and use the controls to zoom.</div>
-          {selectedNode && (
-            <section className={'node-explanation' + (isFullScreen ? ' node-explanation-docked' : '')} aria-live="polite">
-              <div className="node-explanation-heading">
-                <div><span className={'node-type-badge badge-' + selectedNode.kind}>{kindLabels[selectedNode.kind] || 'Pathway step'}</span><h3>{selectedNode.title}</h3></div>
-                <button type="button" className="icon-btn" onClick={() => setSelectedId(null)} aria-label="Close explanation"><X size={17}/></button>
-              </div>
-              {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
-              <div className="node-explanation-grid">
-                <div><span>WHY THIS HAPPENS</span><p>{selectedNode.why}</p></div>
-                <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>
-              </div>
-              {selectedNode.source && <div className="node-source"><b>Source</b><span>{selectedNode.source}</span></div>}
-            </section>
-          )}
+
         </>
       ) : (
         <section className="patho-static-image-view">
@@ -250,9 +243,13 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
           {!imageError && staticImageUrl ? (
             <ImagePanZoom
               src={staticImageUrl}
-              alt={map.title + ' original FigJam board export'}
+              alt={map.title + ' original FigJam board export with clickable nodes'}
               onError={() => setImageError(true)}
               fullScreen={isFullScreen}
+              hotspots={imageHotspots}
+              coordinateWidth={imageMap?.width}
+              coordinateHeight={imageMap?.height}
+              onSelectHotspot={(nodeId) => setSelectedId(nodeId)}
             />
           ) : (
             <div className="patho-image-needed">
@@ -264,6 +261,23 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
               <a href={sourceUrl} target="_blank" rel="noreferrer">Open the board to export it <ExternalLink size={13}/></a>
             </div>
           )}
+        </section>
+      )}
+      {selectedNode && (
+        <section className={'node-explanation' + (isFullScreen ? ' node-explanation-docked' : '')} aria-live="polite">
+          <div className="node-explanation-heading">
+            <div>
+              <span className={'node-type-badge badge-' + selectedNode.kind}>{kindLabels[selectedNode.kind] || 'Pathway step'}</span>
+              <h3>{selectedNode.title}</h3>
+            </div>
+            <button type="button" className="icon-btn" onClick={() => setSelectedId(null)} aria-label="Close explanation"><X size={17}/></button>
+          </div>
+          {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
+          <div className="node-explanation-grid">
+            <div><span>WHY THIS HAPPENS</span><p>{selectedNode.why}</p></div>
+            <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>
+          </div>
+          {selectedNode.source && <div className="node-source"><b>Source</b><span>{selectedNode.source}</span></div>}
         </section>
       )}
       <div className="patho-bottom-links">
