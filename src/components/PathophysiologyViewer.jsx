@@ -1,0 +1,177 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Background, Controls, Handle, MarkerType, MiniMap, Position, ReactFlow
+} from '@xyflow/react';
+import { ExternalLink, Focus, Info, Network, Search, X } from 'lucide-react';
+import { getMapGroup, getMapNode, pathophysiologyMaps } from '../data/pathophysiology.js';
+
+const kindLabels = {
+  risk: 'Risk factor',
+  path: 'Main pathway',
+  cell: 'Cellular / physiologic change',
+  mi: 'Disease outcome',
+  clinical: 'Clinical effect',
+  diagnostic: 'Diagnostic link',
+  medication: 'Treatment link',
+  response: 'Compensatory response',
+  complication: 'Complication',
+  ncp: 'NCP priority link'
+};
+
+function LearningNode({ data, selected }) {
+  return (
+    <div className={'learning-node node-' + (data.kind || 'path') + (selected ? ' node-selected' : '')}>
+      <Handle type="target" position={Position.Top} />
+      <div className="learning-node-kicker">{kindLabels[data.kind] || 'Pathway step'}</div>
+      <div className="learning-node-title">{data.title}</div>
+      {data.subtitle && <div className="learning-node-subtitle">{data.subtitle}</div>}
+      <Handle type="source" position={Position.Bottom} />
+    </div>
+  );
+}
+
+const nodeTypes = { learning: LearningNode };
+
+const minimapColor = (node) => {
+  const kind = node.data?.kind;
+  return ({
+    risk: '#ead9a1', path: '#e7b9bf', cell: '#c8d0e8', mi: '#cc565e',
+    clinical: '#c8d9eb', diagnostic: '#b7d4ee', medication: '#c9e5db',
+    response: '#d8cbed', complication: '#f0d2a3', ncp: '#cfc7ed'
+  })[kind] || '#d8dce4';
+};
+
+export default function PathophysiologyViewer({ caseId, sourceUrl }) {
+  const map = pathophysiologyMaps[caseId];
+  const [groupId, setGroupId] = useState(map?.defaultGroup || 'all');
+  const [selectedId, setSelectedId] = useState(null);
+  const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    setGroupId(map?.defaultGroup || 'all');
+    setSearch('');
+    setSelectedId(null);
+  }, [caseId]);
+
+  const { group, nodes: originalNodes, edges: originalEdges } = useMemo(
+    () => getMapGroup(caseId, groupId),
+    [caseId, groupId]
+  );
+
+  const filteredNodes = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return originalNodes;
+    return originalNodes.filter((node) =>
+      (node.data.title + ' ' + node.data.subtitle + ' ' + node.data.kind).toLowerCase().includes(q)
+    );
+  }, [originalNodes, search]);
+
+  const visibleIds = useMemo(() => new Set(filteredNodes.map((node) => node.id)), [filteredNodes]);
+  const nodes = useMemo(
+    () => filteredNodes.map((node) => ({
+      ...node,
+      selected: node.id === selectedId
+    })),
+    [filteredNodes, selectedId]
+  );
+  const edges = useMemo(
+    () => originalEdges
+      .filter((edge) => visibleIds.has(edge.source) && visibleIds.has(edge.target))
+      .map((edge) => ({
+        ...edge,
+        type: 'smoothstep',
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#aaa6b8' },
+        style: { stroke: '#aaa6b8', strokeWidth: 1.35 },
+        labelStyle: { fill: '#817d91', fontSize: 10 },
+        labelBgStyle: { fill: '#ffffff', fillOpacity: 0.92 }
+      })),
+    [originalEdges, visibleIds]
+  );
+
+  useEffect(() => {
+    if (!visibleIds.has(selectedId)) {
+      const preferred = filteredNodes.find((node) => node.id === (caseId === 'mi' ? 'ISCHEMIA' : 'EXACERBATION'));
+      setSelectedId(preferred?.id || filteredNodes[0]?.id || null);
+    }
+  }, [caseId, filteredNodes, selectedId, visibleIds]);
+
+  const selectedNode = selectedId ? getMapNode(caseId, selectedId) : null;
+  const groups = map?.groups || [];
+  if (!map) return <div className="content-note">No pathophysiology map is available for this case yet.</div>;
+
+  return (
+    <div className="patho-workspace">
+      <div className="patho-toolbar">
+        <div className="patho-group-picker">
+          <label htmlFor="patho-group">Map view</label>
+          <select id="patho-group" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
+            {groups.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </div>
+        <label className="patho-search">
+          <Search size={15} />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a step..." aria-label="Find a pathway step" />
+          {search && <button type="button" onClick={() => setSearch('')} aria-label="Clear search"><X size={13}/></button>}
+        </label>
+        <a className="patho-source-link" href={sourceUrl} target="_blank" rel="noreferrer">FigJam master <ExternalLink size={13}/></a>
+      </div>
+      <div className="patho-view-tabs" aria-label="Pathway views">
+        {groups.filter((item) => item.id !== 'all').map((item) => (
+          <button type="button" key={item.id} className={groupId === item.id ? 'active' : ''} onClick={() => setGroupId(item.id)}>{item.label}</button>
+        ))}
+        <button type="button" className={groupId === 'all' ? 'active' : ''} onClick={() => setGroupId('all')}>Full map</button>
+      </div>
+      <div className="patho-map-caption">
+        <div><Network size={15}/><b>{group?.label || 'Pathway view'}</b><span>{filteredNodes.length} nodes</span></div>
+        <p>{group?.description}</p>
+      </div>
+      <div className="patho-map-frame">
+        {filteredNodes.length ? (
+          <ReactFlow
+            key={caseId + '-' + groupId}
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={nodeTypes}
+            fitView
+            fitViewOptions={{ padding: 0.18, minZoom: 0.12, maxZoom: 0.95 }}
+            minZoom={0.08}
+            maxZoom={1.6}
+            nodesDraggable={false}
+            nodesConnectable={false}
+            elementsSelectable={false}
+            panOnDrag
+            zoomOnScroll
+            zoomOnPinch
+            onNodeClick={(_, node) => setSelectedId(node.id)}
+            proOptions={{ hideAttribution: false }}
+            defaultEdgeOptions={{ type: 'smoothstep' }}
+          >
+            <Background color="#e7e8ed" gap={22} size={1} />
+            <Controls showInteractive={false} position="bottom-left" />
+            <MiniMap pannable zoomable nodeColor={minimapColor} position="bottom-right" />
+          </ReactFlow>
+        ) : (
+          <div className="patho-no-results"><Search size={20}/><b>No matching pathway steps</b><span>Try another search term or change the map view.</span></div>
+        )}
+      </div>
+      <div className="patho-interaction-hint"><Info size={14}/>Select a node to read its explanation. Drag the canvas to pan and use the controls to zoom.</div>
+      {selectedNode && (
+        <section className="node-explanation" aria-live="polite">
+          <div className="node-explanation-heading">
+            <div><span className={'node-type-badge badge-' + selectedNode.kind}>{kindLabels[selectedNode.kind] || 'Pathway step'}</span><h3>{selectedNode.title}</h3></div>
+            <button type="button" className="icon-btn" onClick={() => setSelectedId(null)} aria-label="Close explanation"><X size={17}/></button>
+          </div>
+          {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
+          <div className="node-explanation-grid">
+            <div><span>WHY THIS HAPPENS</span><p>{selectedNode.why}</p></div>
+            <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>
+          </div>
+          {selectedNode.source && <div className="node-source"><b>Source</b><span>{selectedNode.source}</span></div>}
+        </section>
+      )}
+      <div className="patho-legend">
+        {Object.entries(kindLabels).map(([kind, label]) => <span key={kind}><i className={'legend-' + kind}/>{label}</span>)}
+      </div>
+    </div>
+  );
+}
