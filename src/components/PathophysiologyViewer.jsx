@@ -7,6 +7,7 @@ import {
   Network, Search, X
 } from 'lucide-react';
 import { getMapGroup, getMapNode, pathophysiologyMaps } from '../data/pathophysiology.js';
+import ImagePanZoom from './ImagePanZoom.jsx';
 
 const kindLabels = {
   risk: 'Risk factor',
@@ -247,11 +248,11 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
             <a href={sourceUrl} target="_blank" rel="noreferrer">Open public FigJam board <ExternalLink size={13}/></a>
           </div>
           {!imageError && staticImageUrl ? (
-            <img
+            <ImagePanZoom
               src={staticImageUrl}
-              className="patho-static-jpg"
               alt={map.title + ' original FigJam board export'}
               onError={() => setImageError(true)}
+              fullScreen={isFullScreen}
             />
           ) : (
             <div className="patho-image-needed">
