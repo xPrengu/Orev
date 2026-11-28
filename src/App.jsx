@@ -4,7 +4,7 @@ import {
   Activity, ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight,
   CircleHelp, ClipboardList, Clock3, ExternalLink, Filter, FolderOpen,
   HeartPulse, Home, Library, Menu, Microscope, Network, Pill, Search,
-  ShieldCheck, Stethoscope, Wind, X, LockKeyhole, Settings, Sun, Moon, Monitor, Eye
+  ShieldCheck, Stethoscope, Wind, X, LockKeyhole, Settings, Sun, Moon, Monitor, Image as ImageIcon
 } from 'lucide-react';
 import { cases, plannedCases } from './cases.js';
 import PathophysiologyViewer from './components/PathophysiologyViewer.jsx';
