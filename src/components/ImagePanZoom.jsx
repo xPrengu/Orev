@@ -24,6 +24,7 @@ export default function ImagePanZoom({
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
   const gesture = useRef(null);
+  const hotspotGesture = useRef(null);
   const lastViewport = useRef(null);
   const current = useRef({
     zoom: 1,
@@ -175,6 +176,7 @@ export default function ImagePanZoom({
     pointers.current.set(event.pointerId, point);
 
     if (pointers.current.size >= 2) {
+      hotspotGesture.current = null;
       const points = [...pointers.current.values()].slice(0, 2);
       gesture.current = {
         type: 'pinch',
@@ -198,8 +200,11 @@ export default function ImagePanZoom({
 
     const point = pointerPosition(event);
     pointers.current.set(event.pointerId, point);
+    if (hotspotGesture.current?.pointerId === event.pointerId) {
+      if (distance(point, hotspotGesture.current.start) > 8) hotspotGesture.current.moved = true;
+    }
 
-    if (pointers.current.size >= 2 && gesture.current?.type === 'pinch') {
+    if (pointers.current.size >= 2 && gesture.current?.type === 'pinch')
       const points = [...pointers.current.values()].slice(0, 2);
       const nextDistance = Math.max(1, distance(points[0], points[1]));
       const nextMidpoint = midpoint(points[0], points[1]);
@@ -227,6 +232,11 @@ export default function ImagePanZoom({
   };
 
   const handlePointerEnd = (event) => {
+    const pendingHotspot = hotspotGesture.current;
+    if (pendingHotspot?.pointerId === event.pointerId) {
+      if (!pendingHotspot.moved) onSelectHotspot?.(pendingHotspot.nodeId);
+      hotspotGesture.current = null;
+    }
     pointers.current.delete(event.pointerId);
     const remaining = [...pointers.current.values()];
 
@@ -303,9 +313,13 @@ export default function ImagePanZoom({
                   role="button"
                   tabIndex="0"
                   aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onSelectHotspot?.(hotspot.nodeId);
+                  onPointerDown={(event) => {
+                    hotspotGesture.current = {
+                      pointerId: event.pointerId,
+                      nodeId: hotspot.nodeId,
+                      start: { x: event.clientX, y: event.clientY },
+                      moved: false
+                    };
                   }}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
