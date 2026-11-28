@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import {
   Activity, ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight,
   CircleHelp, ClipboardList, Clock3, ExternalLink, Filter, FolderOpen,
   HeartPulse, Home, Library, Menu, Microscope, Network, Pill, Search,
-  ShieldCheck, Stethoscope, Wind, X, LockKeyhole
+  ShieldCheck, Stethoscope, Wind, X, LockKeyhole, Settings, Sun, Moon, Monitor, Eye
 } from 'lucide-react';
 import { cases, plannedCases } from './cases.js';
 import PathophysiologyViewer from './components/PathophysiologyViewer.jsx';
 import ReviewSection from './components/ReviewSection.jsx';
-import NCPBuilder from './components/NCPBuilder.jsx';
+import NCPReferenceLibrary from './components/NCPReferenceLibrary.jsx';
 
 const sectionMeta = [
   { id: 'overview', label: 'Overview', icon: BookOpen },
@@ -50,12 +50,12 @@ function Sidebar({ open, close }) {
   </>;
 }
 
-function Topbar({ onMenu, search, setSearch }) {
+function Topbar({ onMenu, onSettings, search, setSearch }) {
   return <header className="topbar">
     <button className="icon-btn menu-btn" onClick={onMenu} aria-label="Open menu"><Menu size={20}/></button>
     <div className="breadcrumb"><span>OREV</span><ChevronRight size={14}/><b>Study workspace</b></div>
     <label className="search-box"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search cases..."/></label>
-    <div className="topbar-avatar">N</div>
+    <button className="topbar-avatar settings-avatar" type="button" onClick={onSettings} aria-label="Open settings" title="Settings"><Settings size={16}/></button>
   </header>;
 }
 
@@ -106,7 +106,7 @@ function LibraryPage({ search }) {
   </div>;
 }
 
-function CasePage() {
+function CasePage({ diagramMode }) {
   const { id } = useParams();
   const item = cases.find(c => c.id === id);
   const [tab, setTab] = useState('overview');
@@ -114,19 +114,68 @@ function CasePage() {
   const Icon = item.id === 'mi' ? HeartPulse : Wind;
   const current = sectionMeta.find(s => s.id === tab);
   const PanelIcon = current.icon;
-  const titles = { overview: 'Case learning overview', pathophysiology: 'Pathophysiology map', diagnostics: 'Diagnostic review', medications: 'Medication & medical management', ncp: 'Nursing care plan workspace' };
+  const titles = {
+    overview: 'Case at a glance',
+    pathophysiology: 'Pathophysiology map',
+    diagnostics: 'Diagnostic review',
+    medications: 'Medication & medical management',
+    ncp: 'General nursing care plan reference'
+  };
+  const overviewItems = item.id === 'mi'
+    ? [
+        ['Pathophysiology', 'Follow coronary obstruction, ischemia, cellular injury, and the electrical, pump-failure, thromboembolic, and mechanical complications.'],
+        ['Diagnostics', 'Review the ECG, cardiac biomarkers, coronary angiography, and echocardiography, and what each test helps identify.'],
+        ['Medications', 'Understand antiplatelet and anticoagulant therapy, reperfusion, anti-ischemic treatment, and support for complications.'],
+        ['Nursing care plans', 'Study general plans for cardiac function risk, peripheral perfusion, pain, and anxiety.']
+      ]
+    : [
+        ['Pathophysiology', 'Compare chronic bronchitis and emphysema, then follow airflow limitation, air trapping, V/Q mismatch, and respiratory failure.'],
+        ['Diagnostics', 'Review spirometry, pulse oximetry, ABGs, chest imaging, and signs that suggest a severe exacerbation.'],
+        ['Medications', 'Understand acute bronchodilators, corticosteroids, antibiotics when indicated, oxygen, ventilatory support, and maintenance therapy.'],
+        ['Nursing care plans', 'Study general plans for gas exchange, airway clearance, self-management, and activity tolerance.']
+      ];
   return <div className="page case-page">
     <Link to="/library" className="back-link"><ArrowLeft size={15}/>Back to case library</Link>
-    <div className={'case-hero accent-' + item.accent}><div className="case-hero-content"><div className="case-hero-meta">CASE {item.number}<i/>{item.category}</div><h1>{item.title}</h1><p>{item.subtitle}</p><div className="case-hero-status"><span className="draft-pill"><i/>{item.status}</span><span>{item.chapter}</span></div></div><div className="case-hero-art"><Icon size={70}/><span>OREV / {item.number}</span></div></div>
+    <div className={'case-hero accent-' + item.accent}>
+      <div className="case-hero-content">
+        <div className="case-hero-meta">CASE {item.number}<i/>{item.category}</div>
+        <h1>{item.title}</h1>
+        <p>{item.subtitle}</p>
+      </div>
+      <div className="case-hero-art"><Icon size={70}/><span>OREV / {item.number}</span></div>
+    </div>
     <div className="case-tabs" role="tablist">{sectionMeta.map(({ id: key, label, icon: TabIcon }) => <button key={key} className={tab === key ? 'active' : ''} role="tab" aria-selected={tab === key} onClick={() => setTab(key)}><TabIcon size={16}/>{label}</button>)}</div>
-    <div className="case-content-grid"><main className="case-content panel"><div className="content-kicker"><PanelIcon size={16}/>{current.label}</div><h2>{titles[tab]}</h2><p className="content-lead">{item.sections[tab]}</p>
-      {tab === 'pathophysiology' && <PathophysiologyViewer caseId={item.id} sourceUrl={item.figmaUrl}/>}
-      {tab === 'diagnostics' && <ReviewSection caseId={item.id} type="diagnostics"/>}
-      {tab === 'medications' && <ReviewSection caseId={item.id} type="medications"/>}
-      {tab === 'ncp' && <NCPBuilder caseId={item.id}/>} 
-      {tab === 'overview' && <div className="overview-details"><div><span>REFERENCE</span><b>{item.chapter}</b></div><div><span>PATHOPHYSIOLOGY</span><b>FigJam master map in review</b></div><div><span>WEBSITE STATUS</span><b>Foundation / content pending</b></div></div>}
-    </main><aside className="case-side panel"><div className="side-panel-title">IN THIS CASE</div>{sectionMeta.map(({ id: key, label, icon: SideIcon }) => <button key={key} onClick={() => setTab(key)} className={'side-section-link ' + (tab === key ? 'selected' : '')}><SideIcon size={16}/><span>{label}</span><ChevronRight size={15}/></button>)}<div className="side-reference"><div className="eyebrow">SOURCE MAP</div><p>Open the current FigJam master diagram to inspect its full layout.</p><a href={item.figmaUrl} target="_blank" rel="noreferrer">Open in Figma <ExternalLink size={14}/></a></div></aside></div>
-    <Footer left={'OREV Case ' + item.number} right="Study content is being finalized"/>
+    <div className="case-content-grid">
+      <main className="case-content panel">
+        <div className="content-kicker"><PanelIcon size={16}/>{current.label}</div>
+        <h2>{titles[tab]}</h2>
+        {tab === 'overview' ? (
+          <div className="case-overview">
+            <p className="content-lead">{item.sections.overview}</p>
+            <div className="overview-learning-grid">
+              {overviewItems.map(([label, description]) => <section className="overview-learning-item" key={label}><span>{label}</span><p>{description}</p></section>)}
+            </div>
+          </div>
+        ) : (
+          <p className="content-lead">{item.sections[tab]}</p>
+        )}
+        {tab === 'pathophysiology' && <PathophysiologyViewer caseId={item.id} sourceUrl={item.figmaUrl} defaultDisplayMode={diagramMode}/>}
+        {tab === 'diagnostics' && <ReviewSection caseId={item.id} type="diagnostics"/>}
+        {tab === 'medications' && <ReviewSection caseId={item.id} type="medications"/>}
+        {tab === 'ncp' && <NCPReferenceLibrary caseId={item.id}/>}
+      </main>
+      <aside className="case-side panel">
+        <div className="side-panel-title">IN THIS CASE</div>
+        {sectionMeta.map(({ id: key, label, icon: SideIcon }) => <button key={key} onClick={() => setTab(key)} className={'side-section-link ' + (tab === key ? 'selected' : '')}><SideIcon size={16}/><span>{label}</span><ChevronRight size={15}/></button>)}
+        <div className="side-reference">
+          <div className="eyebrow">PUBLIC FIGJAM BOARD</div>
+          <p>Open the original editable concept map.</p>
+          <a href={item.figmaUrl} target="_blank" rel="noreferrer">Open public Figma board <ExternalLink size={14}/></a>
+          <a className="side-reference-url" href={item.figmaUrl} target="_blank" rel="noreferrer">{item.figmaUrl}</a>
+        </div>
+      </aside>
+    </div>
+    <Footer left={'OREV Case ' + item.number} right="Learning library"/>
   </div>;
 }
 
@@ -145,8 +194,79 @@ function Footer({ left, right }) {
   return <footer className="page-footer"><span>{left}</span><span>{right}</span></footer>;
 }
 
+function SettingsDialog({ open, onClose, theme, setTheme, diagramMode, setDiagramMode, reduceMotion, setReduceMotion }) {
+  if (!open) return null;
+  return (
+    <div className="settings-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div className="settings-dialog-head">
+          <div><span className="settings-dialog-icon"><Settings size={18}/></span><div><h2 id="settings-title">Settings</h2><p>Adjust how the OREV study library looks and behaves.</p></div></div>
+          <button type="button" className="icon-btn" aria-label="Close settings" onClick={onClose}><X size={19}/></button>
+        </div>
+        <div className="settings-section">
+          <div className="settings-label">APPEARANCE</div>
+          <div className="settings-choice-grid">
+            <button type="button" className={theme === 'light' ? 'selected' : ''} onClick={() => setTheme('light')}><Sun size={18}/><b>Light</b><span>Bright background</span></button>
+            <button type="button" className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')}><Moon size={18}/><b>Dark</b><span>Low-light background</span></button>
+            <button type="button" className={theme === 'system' ? 'selected' : ''} onClick={() => setTheme('system')}><Monitor size={18}/><b>System</b><span>Follow device setting</span></button>
+          </div>
+        </div>
+        <div className="settings-section">
+          <div className="settings-label">PATHOPHYSIOLOGY DEFAULT</div>
+          <div className="settings-segment">
+            <button type="button" className={diagramMode === 'interactive' ? 'selected' : ''} onClick={() => setDiagramMode('interactive')}><Network size={15}/>Interactive map</button>
+            <button type="button" className={diagramMode === 'image' ? 'selected' : ''} onClick={() => setDiagramMode('image')}><ImageIcon size={15}/>Static JPG</button>
+          </div>
+          <p className="settings-help">Choose which map view opens first when you enter a case. You can still switch views inside each case.</p>
+        </div>
+        <div className="settings-section settings-motion">
+          <div><b>Reduce motion</b><span>Reduce interface transitions and animation.</span></div>
+          <button type="button" role="switch" aria-checked={reduceMotion} className={'settings-switch ' + (reduceMotion ? 'enabled' : '')} onClick={() => setReduceMotion(!reduceMotion)}><i/></button>
+        </div>
+        <div className="settings-dialog-foot"><span>Settings are saved in this browser.</span><button type="button" className="primary-button" onClick={onClose}>Done</button></div>
+      </section>
+    </div>
+  );
+}
+
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [search, setSearch] = useState('');
-  return <div className="app-shell"><Sidebar open={mobileOpen} close={() => setMobileOpen(false)}/><div className="main-shell"><Topbar onMenu={() => setMobileOpen(true)} search={search} setSearch={setSearch}/><Routes><Route path="/" element={<Dashboard search={search}/>}/><Route path="/library" element={<LibraryPage search={search}/>}/><Route path="/case/:id" element={<CasePage/>}/><Route path="/guide" element={<GuidePage/>}/><Route path="*" element={<div className="page not-found"><h1>Page not found</h1><Link to="/">Go to dashboard</Link></div>}/></Routes><nav className="mobile-bottom-nav"><NavLink to="/" end><Home size={18}/><span>Home</span></NavLink><NavLink to="/library"><Library size={18}/><span>Cases</span></NavLink><NavLink to="/guide"><CircleHelp size={18}/><span>Guide</span></NavLink></nav></div></div>;
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [theme, setTheme] = useState(() => window.localStorage.getItem('orev-theme') || 'light');
+  const [diagramMode, setDiagramMode] = useState(() => window.localStorage.getItem('orev-diagram-mode') || 'interactive');
+  const [reduceMotion, setReduceMotion] = useState(() => window.localStorage.getItem('orev-reduce-motion') === 'true');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const apply = () => {
+      const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      root.dataset.themePreference = theme;
+      root.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
+    };
+    apply();
+    window.localStorage.setItem('orev-theme', theme);
+    window.localStorage.setItem('orev-diagram-mode', diagramMode);
+    window.localStorage.setItem('orev-reduce-motion', String(reduceMotion));
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (theme === 'system') media.addEventListener?.('change', apply);
+    return () => { if (theme === 'system') media.removeEventListener?.('change', apply); };
+  }, [theme, diagramMode, reduceMotion]);
+
+  return <div className="app-shell">
+    <Sidebar open={mobileOpen} close={() => setMobileOpen(false)}/>
+    <div className="main-shell">
+      <Topbar onMenu={() => setMobileOpen(true)} onSettings={() => setSettingsOpen(true)} search={search} setSearch={setSearch}/>
+      <Routes>
+        <Route path="/" element={<Dashboard search={search}/>}/>
+        <Route path="/library" element={<LibraryPage search={search}/>}/>
+        <Route path="/case/:id" element={<CasePage diagramMode={diagramMode}/>}/>
+        <Route path="/guide" element={<GuidePage/>}/>
+        <Route path="*" element={<div className="page not-found"><h1>Page not found</h1><Link to="/">Go to dashboard</Link></div>}/>
+      </Routes>
+      <nav className="mobile-bottom-nav"><NavLink to="/" end><Home size={18}/><span>Home</span></NavLink><NavLink to="/library"><Library size={18}/><span>Cases</span></NavLink><NavLink to="/guide"><CircleHelp size={18}/><span>Guide</span></NavLink></nav>
+    </div>
+    <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} theme={theme} setTheme={setTheme} diagramMode={diagramMode} setDiagramMode={setDiagramMode} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion}/>
+  </div>;
 }
