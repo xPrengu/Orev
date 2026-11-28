@@ -84,7 +84,7 @@ function createStaticMapSvg(map) {
   const nodes = map.nodes;
   const edges = map.edges;
   const boxW = 285;
-  const boxH = 112;
+  const boxH = 140;
   const pad = 90;
   const minX = Math.min(...nodes.map((node) => node.position.x));
   const minY = Math.min(...nodes.map((node) => node.position.y));
