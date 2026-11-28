@@ -9,6 +9,7 @@ A public, mobile-friendly learning library for the 13 OREV medical-surgical nurs
 - **Medications and treatment:** expandable study notes explaining treatment targets, examples from the reviewed case maps, and important monitoring points. This is not a prescription or dosing guide.
 - **Nursing Care Plan:** an editable seven-column workspace matching the supplied NCP template: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Interventions are separated into Independent, Dependent, and Collaborative, with corresponding rationale fields.
 - **Case library:** 13 OREV cases are catalogued. MI and COPD have learning content; the other 11 are marked as awaiting content.
+- **Build validation:** GitHub Actions runs dependency installation and a production Vite build on pushes to `main` and on pull requests.
 
 There is deliberately **no quiz section**. OREV is designed as a learning and concept-review resource.
 
