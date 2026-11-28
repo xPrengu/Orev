@@ -2,16 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, ClipboardList, Info } from 'lucide-react';
 import { nursingCarePlans } from '../data/nursingCarePlans.js';
 
-const headings = [
-  ['01', 'Assessment'],
-  ['02', 'Nursing Diagnosis'],
-  ['03', 'Scientific Explanation'],
-  ['04', 'Planning'],
-  ['05', 'Intervention'],
-  ['06', 'Rationale'],
-  ['07', 'Evaluation']
-];
-
 const groupLabels = [
   ['independent', 'Independent'],
   ['dependent', 'Dependent'],
@@ -19,7 +9,7 @@ const groupLabels = [
 ];
 
 function BulletList({ items }) {
-  return <ul className="ncp-reference-list">{items.map((item, index) => <li key={index}>{item}</li>)}</ul>;
+  return <ul className="ncp-reference-bullets">{items.map((item, index) => <li key={index}>{item}</li>)}</ul>;
 }
 
 function Column({ number, title, children, className = '' }) {
