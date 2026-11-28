@@ -164,13 +164,13 @@ function toJpeg(svgText, maxDimension = 2600) {
   });
 }
 
-export default function PathophysiologyViewer({ caseId, sourceUrl }) {
+export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDisplayMode = 'interactive' }) {
   const map = pathophysiologyMaps[caseId];
   const workspaceRef = useRef(null);
   const [groupId, setGroupId] = useState(map?.defaultGroup || 'all');
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState('');
-  const [displayMode, setDisplayMode] = useState('interactive');
+  const [displayMode, setDisplayMode] = useState(defaultDisplayMode);
   const [staticJpg, setStaticJpg] = useState('');
   const [imageError, setImageError] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -180,10 +180,10 @@ export default function PathophysiologyViewer({ caseId, sourceUrl }) {
     setGroupId(map?.defaultGroup || 'all');
     setSearch('');
     setSelectedId(null);
-    setDisplayMode('interactive');
-  }, [caseId]);
+    setDisplayMode(defaultDisplayMode);
+  }, [caseId, defaultDisplayMode]);
 
-  const staticSvg = useMemo(() => createStaticMapSvg(map), [map]);
+  const staticSvg = useMemo(() => map ? createStaticMapSvg(map) : '', [map]);
   useEffect(() => {
     let active = true;
     setStaticJpg('');
