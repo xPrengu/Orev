@@ -11,7 +11,7 @@ function midpoint(a, b) {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
-export default function ImagePanZoom({ src, alt, fullScreen = false }) {
+export default function ImagePanZoom({ src, alt, onError, fullScreen = false }) {
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
   const gesture = useRef(null);
@@ -180,6 +180,7 @@ export default function ImagePanZoom({ src, alt, fullScreen = false }) {
             width: event.currentTarget.naturalWidth,
             height: event.currentTarget.naturalHeight
           })}
+          onError={onError}
           style={{
             width: renderedWidth || 'auto',
             height: renderedHeight || 'auto',
