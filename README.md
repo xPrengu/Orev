@@ -1,39 +1,38 @@
-# OREV Nursing Reviewer — Foundation
+# OREV Nursing Reviewer
 
-A public, mobile-first React website foundation for the 13-case OREV nursing reviewer.
+A public, mobile-friendly learning library for the 13 OREV medical-surgical nursing cases.
 
-## Included in this starter
+## Current learning features
 
-- Dashboard and 13-case catalog (MI and COPD are seeded; remaining cases are marked Not added yet).
-- Individual case pages with Overview, Pathophysiology, Diagnostics, Medications, and NCP sections.
-- Links to the current FigJam source maps for MI and COPD.
-- Dedicated future pathophysiology diagram workspace. The diagrams are intentionally not yet rebuilt as interactive nodes.
-- NCP workspace placeholder that preserves the supplied seven-column structure without inventing patient data.
-- Responsive desktop/mobile navigation and search.
+- **MI and COPD pathophysiology maps:** interactive, grouped diagrams based on the reviewed FigJam maps. Pan and zoom across the concept map, select a node for its explanation, and switch between focused pathway views and the full map.
+- **Diagnostics:** expandable test summaries describing purpose, important findings, and interpretation.
+- **Medications and treatment:** expandable study notes explaining treatment targets, examples from the reviewed case maps, and important monitoring points. This is not a prescription or dosing guide.
+- **Nursing Care Plan:** an editable seven-column workspace matching the supplied NCP template: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Interventions are separated into Independent, Dependent, and Collaborative, with corresponding rationale fields.
+- **Case library:** 13 OREV cases are catalogued. MI and COPD have learning content; the other 11 are marked as awaiting content.
 
-## Run locally or in StackBlitz
+There is deliberately **no quiz section**. OREV is designed as a learning and concept-review resource.
 
-1. Open the public GitHub repository in StackBlitz: https://stackblitz.com/github/xPrengu/Orev
-2. Run `npm install` then `npm run dev` in the StackBlitz terminal.
+## Run in StackBlitz
 
-StackBlitz Personal is designed for public projects/repositories. Do not place private information or identifiable patient data in this public repository.
+Open the public repository: https://stackblitz.com/github/xPrengu/Orev
 
-## Deploy on Cloudflare Pages
+The project uses Vite and React. Run `npm install` then `npm run dev` in the StackBlitz terminal.
 
-1. In Cloudflare, open Workers & Pages and create a Pages project connected to this GitHub repository.
-2. Framework preset: **Vite**.
-3. Production branch: **main**.
-4. Build command: `npm run build`.
-5. Build output directory: `dist`.
-6. Deploy. Subsequent pushes to the production branch trigger a new deployment.
+## Deploy
 
-## Adding content
+The production branch is `main`. Cloudflare should rebuild and publish each new commit using the connected Git integration.
 
-- Edit `src/cases.js` to add or update case metadata and section content.
-- Put future diagram data/assets in a dedicated `src/diagrams/` or `public/diagrams/` folder.
-- Add React Flow (`@xyflow/react`) only when the FigJam master diagrams are finalized and ready to be rebuilt as interactive node maps.
-- Keep patient-specific case details synthetic or properly de-identified before publishing.
+For a Vite build, use:
+- Build command: `npm run build`
+- Output directory: `dist`
+
+## Reference and development notes
+
+- The MI and COPD pathway nodes and links are transcribed from the reviewed FigJam source boards and expanded with node explanations.
+- Case learning content is based on the assigned Brunner & Suddarth, 15th edition excerpts and the reviewed case maps.
+- The NCP builder follows the seven-column organization in the supplied NCP PDF. It does not seed patient information or pre-complete a diagnosis.
+- Patient-specific data must come from the actual case assessment. Do not enter names, birth dates, hospital numbers, or other identifiable details in the public website.
 
 ## Academic and privacy note
 
-This is an educational study aid, not a clinical decision-support tool. Medication and nursing content must be checked against the assigned reference, current institutional guidance, and instructor requirements. Never publish identifiable patient information.
+This is an educational study aid, not a clinical decision-support tool. Check course content against the assigned reference, current institutional guidance, and instructor requirements. Medication content is for study and must not be treated as a patient-specific order. Do not publish identifiable patient information.
