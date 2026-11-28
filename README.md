@@ -4,7 +4,7 @@ A public, mobile-friendly learning library for the 13 OREV medical-surgical nurs
 
 ## Current learning features
 
-- **MI and COPD pathophysiology maps:** interactive, grouped diagrams based on the reviewed FigJam nodes and links. Pan and zoom, select nodes for explanations, switch to a generated static JPG preview, and open each public FigJam board. A full-screen control is included.
+- **MI and COPD pathophysiology maps:** interactive, grouped diagrams based on the reviewed FigJam nodes and links. Pan and zoom, select nodes for explanations, switch to an original FigJam JPG export, and open each public FigJam board. In full-screen mode, the selected node explanation remains docked over the map.
 - **Diagnostics:** expandable test summaries describing purpose, important findings, and interpretation.
 - **Medications and treatment:** expandable study notes explaining treatment targets, examples from the reviewed case maps, and important monitoring points. This is not a prescription or dosing guide.
 - **Nursing Care Plan:** a prewritten general care-plan library displayed in the seven-column format from the supplied NCP template: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Interventions are grouped into Independent, Dependent, and Collaborative, with paired rationales.
@@ -29,9 +29,9 @@ For a Vite build, use:
 
 ## Reference and development notes
 
-- The MI and COPD pathway nodes and links are transcribed from the reviewed FigJam source boards and expanded with node explanations.
+- The MI and COPD pathway nodes and links are transcribed from the reviewed FigJam source boards and expanded with node explanations. Original board JPGs belong in `public/maps/mi-pathophysiology.jpg` and `public/maps/copd-pathophysiology.jpg`.
 - Case learning content is based on the assigned Brunner & Suddarth, 15th edition excerpts and the reviewed case maps.
-- The NCP builder follows the seven-column organization in the supplied NCP PDF. It does not seed patient information or pre-complete a diagnosis.
+- The NCP reference library follows the seven-column organization in the supplied NCP PDF and contains prewritten general study plans.
 - General NCPs are learning references and must be individualized to the actual patient assessment and current orders. Do not enter names, birth dates, hospital numbers, or other identifiable details in the public website.
 - Light, dark, and system appearance choices are available in Settings; the preferred pathophysiology display and reduced-motion option are stored in the browser.
 
