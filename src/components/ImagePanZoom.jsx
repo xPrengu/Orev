@@ -204,7 +204,7 @@ export default function ImagePanZoom({
       if (distance(point, hotspotGesture.current.start) > 8) hotspotGesture.current.moved = true;
     }
 
-    if (pointers.current.size >= 2 && gesture.current?.type === 'pinch')
+    if (pointers.current.size >= 2 && gesture.current?.type === 'pinch') {
       const points = [...pointers.current.values()].slice(0, 2);
       const nextDistance = Math.max(1, distance(points[0], points[1]));
       const nextMidpoint = midpoint(points[0], points[1]);
