@@ -1,6 +1,6 @@
 const N = (id, title, subtitle, x, y, kind, areas, why, leadsTo, source) => ({
   id, type: 'learning', position: { x, y },
-  data: { title, subtitle, kind, why, leadsTo, source }
+  data: { title, subtitle, kind, areas, why, leadsTo, source }
 });
 
 const E = (source, target, label = '') => ({
