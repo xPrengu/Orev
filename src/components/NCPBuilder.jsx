@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ClipboardList, Plus, Printer, RotateCcw, ShieldAlert, Trash2 } from 'lucide-react';
+import { ClipboardList, Info, Plus, Printer, RotateCcw, ShieldAlert, Trash2 } from 'lucide-react';
 import { caseLearning } from '../data/caseLearning.js';
 
 const interventionGroups = [
