@@ -495,3 +495,33 @@ html[data-reduce-motion="true"] *::after{scroll-behavior:auto!important;animatio
   .node-explanation-docked .node-explanation-grid{grid-template-columns:1fr}
   .node-explanation-docked{max-height:48vh}
 }
+
+
+/* Original FigJam JPG: fit-to-screen, zoom, and pan controls */
+.image-panzoom{position:relative;display:grid;grid-template-rows:minmax(360px,1fr) auto auto;gap:8px;min-width:0}
+.image-panzoom-viewport{position:relative;width:100%;height:620px;min-height:360px;overflow:hidden;border:1px solid #e6e9ef;border-radius:9px;background:#f7f8fb;touch-action:none;cursor:grab;overscroll-behavior:contain}
+.image-panzoom-viewport:active{cursor:grabbing}
+.image-panzoom-viewport img{position:absolute;top:0;left:0;display:block;max-width:none;max-height:none;object-fit:fill;transform-origin:top left;user-select:none;-webkit-user-drag:none;pointer-events:none;will-change:transform}
+.image-panzoom-loading{position:absolute;inset:0;display:grid;place-items:center;color:#9299a8;font-size:10px}
+.image-panzoom-controls{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;min-height:39px;padding:4px 6px;border:1px solid #e1e4eb;border-radius:10px;background:rgba(255,255,255,.96);box-shadow:0 5px 20px rgba(25,30,45,.13);backdrop-filter:blur(8px)}
+.image-panzoom-controls button{height:29px;width:30px;border:0;border-radius:7px;display:grid;place-items:center;background:transparent;color:#606b7d;cursor:pointer}
+.image-panzoom-controls button:hover{background:#f0edff;color:#6253c4}
+.image-panzoom-controls span{min-width:42px;text-align:center;color:#747d8d;font-size:9px;font-variant-numeric:tabular-nums}
+.image-panzoom-controls i{height:20px;width:1px;background:#e7e9ef;margin:0 3px}
+.image-panzoom-hint{justify-self:center;font-size:9px;color:#929aa8;text-align:center;line-height:1.5}
+.image-panzoom-fullscreen .image-panzoom-viewport{height:calc(100vh - 235px);min-height:420px}
+.patho-workspace:fullscreen .patho-static-image-view,
+.patho-workspace:-webkit-full-screen .patho-static-image-view{min-height:0}
+.patho-fullscreen-fallback .patho-static-image-view{min-height:0}
+.patho-fullscreen-fallback .image-panzoom-viewport{height:calc(100vh - 235px);min-height:400px}
+
+@media(max-width:760px){
+  .image-panzoom-viewport{height:540px;min-height:380px}
+  .image-panzoom-controls{bottom:31px}
+  .image-panzoom-fullscreen .image-panzoom-viewport{height:calc(100vh - 205px);min-height:360px}
+  .patho-fullscreen-active .image-panzoom-viewport{height:calc(100vh - 205px);min-height:360px}
+}
+@media(max-width:430px){
+  .image-panzoom-viewport{height:480px;min-height:340px}
+  .image-panzoom-hint{font-size:8px}
+}
