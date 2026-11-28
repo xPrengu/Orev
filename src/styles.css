@@ -536,3 +536,5 @@ html[data-reduce-motion="true"] *::after{scroll-behavior:auto!important;animatio
 .image-panzoom-hotspot:focus-visible{stroke:#5a49bd;stroke-width:4;stroke-dasharray:4 2}
 .patho-workspace:fullscreen .image-panzoom-hotspot-layer,
 .patho-fullscreen-fallback .image-panzoom-hotspot-layer{z-index:3}
+
+.image-panzoom-hotspot-layer{transform-origin:top left}
