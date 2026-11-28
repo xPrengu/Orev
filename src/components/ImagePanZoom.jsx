@@ -11,7 +11,7 @@ function midpoint(a, b) {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
-export default function ImagePanZoom({ src, alt, onError, fullScreen = false }) {
+export default function ImagePanZoom({ src, alt, onError, fullScreen = false, hotspots = [], coordinateWidth, coordinateHeight, onSelectHotspot }) {
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
   const gesture = useRef(null);
@@ -188,6 +188,44 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false }) 
             opacity: imageSize ? 1 : 0
           }}
         />
+        {imageSize && coordinateWidth && coordinateHeight && hotspots.length > 0 && (
+          <svg
+            className="image-panzoom-hotspot-layer"
+            width={renderedWidth}
+            height={renderedHeight}
+            viewBox={'0 0 ' + coordinateWidth + ' ' + coordinateHeight}
+            preserveAspectRatio="none"
+            style={{ transform }}
+            aria-label="Clickable regions for the original FigJam nodes"
+          >
+            {hotspots.map((hotspot) => (
+              <rect
+                key={hotspot.nodeId}
+                className="image-panzoom-hotspot"
+                x={hotspot.x}
+                y={hotspot.y}
+                width={hotspot.width}
+                height={hotspot.height}
+                role="button"
+                tabIndex="0"
+                aria-label={'Open explanation: ' + (hotspot.label || hotspot.nodeId)}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectHotspot?.(hotspot.nodeId);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onSelectHotspot?.(hotspot.nodeId);
+                  }
+                }}
+              >
+                <title>{hotspot.label || hotspot.nodeId}</title>
+              </rect>
+            ))}
+          </svg>
+        )}
         {!imageSize && <div className="image-panzoom-loading">Loading original board image…</div>}
       </div>
       <div className="image-panzoom-controls" role="group" aria-label="Image zoom controls">
