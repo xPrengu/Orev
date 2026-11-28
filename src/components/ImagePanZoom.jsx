@@ -169,8 +169,8 @@ export default function ImagePanZoom({ src, alt, onError, fullScreen = false, ho
         onPointerCancel={handlePointerEnd}
         onWheel={handleWheel}
         onDoubleClick={() => fit()}
-        role="img"
-        aria-label={alt + '. Use the mouse wheel or pinch to zoom, and drag to pan.'}
+        role="region"
+        aria-label={alt + '. Use the mouse wheel or pinch to zoom, drag to pan, or select a node for its explanation.'}
       >
         <img
           src={src}
