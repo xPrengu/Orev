@@ -7,6 +7,9 @@ import {
   ShieldCheck, Stethoscope, Wind, X, LockKeyhole
 } from 'lucide-react';
 import { cases, plannedCases } from './cases.js';
+import PathophysiologyViewer from './components/PathophysiologyViewer.jsx';
+import ReviewSection from './components/ReviewSection.jsx';
+import NCPBuilder from './components/NCPBuilder.jsx';
 
 const sectionMeta = [
   { id: 'overview', label: 'Overview', icon: BookOpen },
@@ -117,10 +120,10 @@ function CasePage() {
     <div className={'case-hero accent-' + item.accent}><div className="case-hero-content"><div className="case-hero-meta">CASE {item.number}<i/>{item.category}</div><h1>{item.title}</h1><p>{item.subtitle}</p><div className="case-hero-status"><span className="draft-pill"><i/>{item.status}</span><span>{item.chapter}</span></div></div><div className="case-hero-art"><Icon size={70}/><span>OREV / {item.number}</span></div></div>
     <div className="case-tabs" role="tablist">{sectionMeta.map(({ id: key, label, icon: TabIcon }) => <button key={key} className={tab === key ? 'active' : ''} role="tab" aria-selected={tab === key} onClick={() => setTab(key)}><TabIcon size={16}/>{label}</button>)}</div>
     <div className="case-content-grid"><main className="case-content panel"><div className="content-kicker"><PanelIcon size={16}/>{current.label}</div><h2>{titles[tab]}</h2><p className="content-lead">{item.sections[tab]}</p>
-      {tab === 'pathophysiology' && <div className="diagram-placeholder"><div className="diagram-preview-icon"><Network size={26}/></div><b>Pathophysiology diagram workspace</b><p>The static FigJam master map is being finalized. The interactive website diagram will be developed from the approved nodes and connections in a later step.</p><a className="primary-button" href={item.figmaUrl} target="_blank" rel="noreferrer">Open source FigJam map <ExternalLink size={15}/></a></div>}
-      {tab === 'diagnostics' && <div className="content-note"><Microscope size={18}/><span>Diagnostic findings and interpretation will be added from the case materials. No patient results are assumed.</span></div>}
-      {tab === 'medications' && <div className="content-note"><Pill size={18}/><span>Medication classes, examples, therapeutic targets, contraindications, and nursing monitoring will be organized here during content development.</span></div>}
-      {tab === 'ncp' && <div className="ncp-placeholder"><div className="ncp-top"><ClipboardList size={20}/>NCP TEMPLATE WORKSPACE</div><div className="ncp-columns">{['Assessment','Nursing Diagnosis','Scientific Explanation','Planning','Intervention','Rationale','Evaluation'].map((label, i) => <span key={label}><b>0{i + 1}</b>{label}</span>)}</div><p>We will populate this using the supplied NCP format and the actual patient's assessment data. No patient details will be invented.</p></div>}
+      {tab === 'pathophysiology' && <PathophysiologyViewer caseId={item.id} sourceUrl={item.figmaUrl}/>}
+      {tab === 'diagnostics' && <ReviewSection caseId={item.id} type="diagnostics"/>}
+      {tab === 'medications' && <ReviewSection caseId={item.id} type="medications"/>}
+      {tab === 'ncp' && <NCPBuilder caseId={item.id}/>} 
       {tab === 'overview' && <div className="overview-details"><div><span>REFERENCE</span><b>{item.chapter}</b></div><div><span>PATHOPHYSIOLOGY</span><b>FigJam master map in review</b></div><div><span>WEBSITE STATUS</span><b>Foundation / content pending</b></div></div>}
     </main><aside className="case-side panel"><div className="side-panel-title">IN THIS CASE</div>{sectionMeta.map(({ id: key, label, icon: SideIcon }) => <button key={key} onClick={() => setTab(key)} className={'side-section-link ' + (tab === key ? 'selected' : '')}><SideIcon size={16}/><span>{label}</span><ChevronRight size={15}/></button>)}<div className="side-reference"><div className="eyebrow">SOURCE MAP</div><p>Open the current FigJam master diagram to inspect its full layout.</p><a href={item.figmaUrl} target="_blank" rel="noreferrer">Open in Figma <ExternalLink size={14}/></a></div></aside></div>
     <Footer left={'OREV Case ' + item.number} right="Study content is being finalized"/>
