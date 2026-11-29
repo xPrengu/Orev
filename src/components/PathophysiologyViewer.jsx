@@ -179,8 +179,9 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
         <div className="patho-image-needed">
           <ImageIcon size={25}/>
           <b>The original case map could not be loaded</b>
-          <p>Check the image path or deployment cache:</p>
+          <p>Check that the production site can serve this repository asset:</p>
           <code>public/maps/{staticImageUrl?.replace('/maps/', '') || caseId + '-pathophysiology.jpg'}</code>
+          {staticImageUrl && <a href={staticImageUrl} target="_blank" rel="noreferrer">Open the image file directly <ExternalLink size={13}/></a>}
         </div>
       )}
     </div>
@@ -285,11 +286,10 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
           ) : (
             <div className="patho-image-needed">
               <ImageIcon size={25}/>
-              <b>The original FigJam JPG has not been added yet</b>
-              <p>The image request failed. Confirm the deployed asset is current at:</p>
-              <code>public/maps/{caseId}-pathophysiology.jpg</code>
-              <p>Once that file is in the repository, this view will show the exact Figma board image.</p>
-              <a href={sourceUrl} target="_blank" rel="noreferrer">Open the board to export it <ExternalLink size={13}/></a>
+              <b>The original case map could not be loaded</b>
+              <p>Check that the production site can serve this repository asset:</p>
+              <code>public/maps/{staticImageUrl?.replace('/maps/', '') || caseId + '-pathophysiology.jpg'}</code>
+              {staticImageUrl && <a href={staticImageUrl} target="_blank" rel="noreferrer">Open the image file directly <ExternalLink size={13}/></a>}
             </div>
           )}
         </section>
