@@ -1,6 +1,6 @@
 export const ckdPdfHotspots = {
-  width: 8501.9,
-  height: 7040.01,
+  width: 8501.904296875,
+  height: 7040.00537109375,
   hotspots: [
   ["CKD_001",3510.4,374.3,543.5,250.8,"MODIFIABLE RISK FACTORS","Diabetes mellitus / persistent hyperglycemia • hypertension • obesity • cardiovascular risk factors Smoking • high sodium / excess alcohol intake • poorly controlled BP / glucose • nephrotoxic exposure Manageable contributors: weight, activity, salt / alcohol intake, BP and glycemic control","risk"],
   ["CKD_002",4152.4,374.3,543.5,250.8,"NON-MODIFIABLE RISK FACTORS","Older age (nephron number declines with aging) • hereditary / polycystic renal disorders Congenital kidney abnormalities • inherited susceptibility","risk"],
