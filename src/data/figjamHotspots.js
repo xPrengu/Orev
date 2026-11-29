@@ -3,8 +3,13 @@ import { dkaPdfHotspots } from './pdfHotspots/dka.js';
 import { hhsPdfHotspots } from './pdfHotspots/hhs.js';
 import { ckdPdfHotspots } from './pdfHotspots/ckd.js';
 import { tbiPdfHotspots } from './pdfHotspots/tbi.js';
+import { chfCausalExplanations } from './pdfHotspots/chfExplanations.js';
+import { dkaCausalExplanations } from './pdfHotspots/dkaExplanations.js';
+import { hhsCausalExplanations } from './pdfHotspots/hhsExplanations.js';
+import { ckdCausalExplanations } from './pdfHotspots/ckdExplanations.js';
+import { tbiCausalExplanations } from './pdfHotspots/tbiExplanations.js';
 
-const fromPdf = ({ width, height, hotspots }) => ({
+const fromPdf = ({ width, height, hotspots }, explanations = {}) => ({
   width,
   height,
   hotspots: hotspots.map(([nodeId, x, y, hotspotWidth, hotspotHeight, title, description, kind]) => ({
@@ -16,7 +21,9 @@ const fromPdf = ({ width, height, hotspots }) => ({
     title,
     label: title,
     description,
-    kind
+    kind,
+    why: explanations[nodeId]?.why || description || 'The source map identifies this step; follow the connected arrows to understand its place in the pathway.',
+    leadsTo: explanations[nodeId]?.leadsTo || ''
   }))
 });
 
@@ -161,9 +168,9 @@ const copd = [
 export const figjamHotspots = {
   mi: { width: 6542, height: 6961.35, hotspots: mi.map(([nodeId,x,y,width,height]) => ({ nodeId,x,y,width,height })) },
   copd: { width: 4766, height: 6059.63, hotspots: copd.map(([nodeId,x,y,width,height]) => ({ nodeId,x,y,width,height })) },
-  chf: fromPdf(chfPdfHotspots),
-  dka: fromPdf(dkaPdfHotspots),
-  hhs: fromPdf(hhsPdfHotspots),
-  ckd: fromPdf(ckdPdfHotspots),
-  tbi: fromPdf(tbiPdfHotspots)
+  chf: fromPdf(chfPdfHotspots, chfCausalExplanations),
+  dka: fromPdf(dkaPdfHotspots, dkaCausalExplanations),
+  hhs: fromPdf(hhsPdfHotspots, hhsCausalExplanations),
+  ckd: fromPdf(ckdPdfHotspots, ckdCausalExplanations),
+  tbi: fromPdf(tbiPdfHotspots, tbiCausalExplanations)
 };
