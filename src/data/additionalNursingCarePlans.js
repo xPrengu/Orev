@@ -215,7 +215,68 @@ export const additionalNursingCarePlans = {
         "Renal function and electrolytes are monitored without unrecognized deterioration."
       ],
       "source": "OREV Case 03 concept map; Brunner & Suddarth, 15th ed., Ch. 25. NANDA-I label as cited in Doenges et al., Nurse’s Pocket Guide, 16th ed."
-    }
+    },
+{
+  "id": "chf-activity",
+  "title": "Decreased Activity Tolerance",
+  "subtitle": "Fatigue and limited exertion from reduced forward perfusion",
+  "priority": "Additional · Functional tolerance",
+  "assessment": {
+    "subjective": [
+      "Ask which activities cause fatigue, dyspnea, dizziness, or weakness.",
+      "Ask how quickly symptoms resolve with rest and compare current ability with usual function."
+    ],
+    "objective": [
+      "Assess response to activity, including HR, BP, RR, SpO₂, and recovery time.",
+      "Observe fatigue, dyspnea, cool extremities, and reduced endurance.",
+      "Review relevant cardiac function and anemia / renal findings when available."
+    ]
+  },
+  "diagnosis": "Decreased Activity Tolerance related to imbalance between oxygen supply and demand secondary to reduced cardiac output, supported by actual activity-related fatigue, dyspnea, or weakness.",
+  "scientific": "Reduced cardiac output and pulmonary / systemic congestion can limit oxygen delivery and increase the work required for activity. Symptoms may occur with exertion and improve with rest.",
+  "planning": {
+    "goal": "Support safe performance of essential activities without excessive cardiopulmonary stress.",
+    "outcomes": [
+      "The patient completes necessary activities within individualized tolerance.",
+      "Symptoms and vital-sign changes during activity are reduced or recover with rest.",
+      "The patient uses pacing and energy conservation."
+    ]
+  },
+  "interventions": {
+    "independent": [
+      {
+        "action": "Assess baseline function and monitor symptoms / vital signs before, during, and after activity.",
+        "rationale": "Comparing response with baseline helps determine safe activity limits."
+      },
+      {
+        "action": "Cluster care and alternate activity with rest periods.",
+        "rationale": "Pacing reduces myocardial workload and helps prevent excessive fatigue."
+      },
+      {
+        "action": "Teach energy-conservation strategies and encourage gradual activity as tolerated.",
+        "rationale": "Energy conservation supports independence while avoiding overexertion."
+      }
+    ],
+    "dependent": [
+      {
+        "action": "Provide prescribed oxygen or medication therapy when indicated and monitor response.",
+        "rationale": "Treatment may improve oxygenation or reduce congestion / cardiac workload when clinically indicated."
+      }
+    ],
+    "collaborative": [
+      {
+        "action": "Coordinate an individualized activity progression with the provider and rehabilitation team.",
+        "rationale": "Graded activity should reflect cardiac stability and functional capacity."
+      }
+    ]
+  },
+  "evaluation": [
+    "The patient completes essential activity within the individualized plan.",
+    "Dyspnea / fatigue during exertion are reduced or recover with rest.",
+    "The patient demonstrates pacing and energy-conservation strategies."
+  ],
+  "source": "OREV Case 03 concept map; Brunner & Suddarth, 15th ed., Ch. 25. NANDA-I label as cited in Doenges et al., Nurse’s Pocket Guide, 16th ed."
+}
   ],
   "dka": [
     {
