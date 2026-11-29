@@ -51,6 +51,7 @@ export const hhsPdfHotspots = {
   ["HHS_047",3406.2,4531.9,616.2,186.5,"HYPERGLYCEMIC HYPEROSMOLAR SYNDROME","Severe hyperglycemia + hyperosmolality + profound dehydration with minimal / absent ketosis and prominent neurologic changes","mi"],
   ["HHS_048",4313.6,4532.3,516.6,150.8,"STUPOR / COMA","Severe cerebral dehydration and hyperosmolarity may cause profound sensorium changes","complication"],
   ["HHS_049",3249.6,4812.3,412.1,165.8,"CARDIAC DYSRHYTHMIAS","Electrolyte shifts and treatment-related potassium changes can affect cardiac rhythm","complication"],
-  ["HHS_050",3812.6,4812.3,309.8,150.8,"THROMBOEMBOLIC / VASCULAR COMPLICATIONS","Severe dehydration and hyperviscosity may increase thrombotic risk","complication"]
+  ["HHS_050",3812.6,4812.3,309.8,150.8,"THROMBOEMBOLIC / VASCULAR COMPLICATIONS","Severe dehydration and hyperviscosity may increase thrombotic risk","complication"],
+  ["HHS_051",5271.0,4306.0,235.0,171.0,"SERIAL NEUROLOGIC MONITORING","Track mental status and neurologic changes during correction","diagnostic"]
   ]
 };
