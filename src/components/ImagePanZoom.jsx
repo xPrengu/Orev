@@ -20,7 +20,8 @@ export default function ImagePanZoom({
   hotspots = [],
   coordinateWidth,
   coordinateHeight,
-  onSelectHotspot
+  onSelectHotspot,
+  selectedHotspotId
 }) {
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
@@ -312,7 +313,7 @@ export default function ImagePanZoom({
               {hotspots.map((hotspot) => (
                 <rect
                   key={hotspot.nodeId}
-                  className="image-panzoom-hotspot"
+                  className={'image-panzoom-hotspot' + (selectedHotspotId === hotspot.nodeId ? ' hotspot-selected' : '')}
                   x={hotspot.x}
                   y={hotspot.y}
                   width={hotspot.width}
