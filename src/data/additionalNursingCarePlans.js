@@ -13,7 +13,7 @@ export const additionalNursingCarePlans = {
       "id": "chf-decreased-co",
       "title": "Decreased Cardiac Output",
       "subtitle": "Reduced forward flow from ventricular dysfunction",
-      "priority": "Priority 1 · Hemodynamic stability",
+      "priority": "Suggested priority 1 · Hemodynamic stability",
       "assessment": {
         "subjective": [
           "Ask about fatigue, weakness, dizziness, palpitations, dyspnea, and reduced exercise tolerance.",
@@ -82,7 +82,7 @@ export const additionalNursingCarePlans = {
       "id": "chf-gas",
       "title": "Impaired Gas Exchange",
       "subtitle": "Pulmonary congestion / edema affecting oxygen transfer",
-      "priority": "Priority 2 · Oxygenation when impaired",
+      "priority": "Suggested priority 2 · Oxygenation when impaired",
       "assessment": {
         "subjective": [
           "Ask about dyspnea, orthopnea, paroxysmal nocturnal dyspnea, cough, and ability to lie flat.",
@@ -151,7 +151,7 @@ export const additionalNursingCarePlans = {
       "id": "chf-fluid",
       "title": "Excess Fluid Volume",
       "subtitle": "Sodium / water retention with pulmonary or systemic congestion",
-      "priority": "Priority 3 · Volume management",
+      "priority": "Suggested priority 3 · Volume management",
       "assessment": {
         "subjective": [
           "Ask about rapid weight gain, swelling, abdominal distention, dyspnea, and reduced urine output.",
@@ -283,7 +283,7 @@ export const additionalNursingCarePlans = {
       "id": "dka-fluid",
       "title": "Deficient Fluid Volume",
       "subtitle": "Osmotic diuresis causing dehydration and hypovolemia",
-      "priority": "Priority 1 · Circulating volume",
+      "priority": "Suggested priority 1 · Circulating volume",
       "assessment": {
         "subjective": [
           "Ask about polyuria, polydipsia, thirst, weakness, vomiting, and reduced oral intake.",
@@ -352,7 +352,7 @@ export const additionalNursingCarePlans = {
       "id": "dka-electrolyte",
       "title": "Risk for Electrolyte Imbalance",
       "subtitle": "Total-body potassium depletion and treatment-related intracellular shift",
-      "priority": "Priority 2 · Potassium safety",
+      "priority": "Suggested priority 2 · Potassium safety",
       "assessment": {
         "subjective": [
           "Ask about weakness, palpitations, muscle cramps, and changes in sensation.",
@@ -421,7 +421,7 @@ export const additionalNursingCarePlans = {
       "id": "dka-glucose",
       "title": "Risk for Unstable Blood Glucose Level",
       "subtitle": "Insulin deficiency and counter-regulatory hormone response",
-      "priority": "Priority 3 · Metabolic control",
+      "priority": "Suggested priority 3 · Metabolic control",
       "assessment": {
         "subjective": [
           "Ask about missed insulin, dose / administration problems, pump interruption, illness, and sick-day practices.",
@@ -625,7 +625,7 @@ export const additionalNursingCarePlans = {
       "id": "hhs-fluid",
       "title": "Deficient Fluid Volume",
       "subtitle": "Profound dehydration from prolonged osmotic diuresis",
-      "priority": "Priority 1 · Circulating volume",
+      "priority": "Suggested priority 1 · Circulating volume",
       "assessment": {
         "subjective": [
           "Ask about prolonged polyuria, intense thirst, weakness, and ability to maintain oral fluids.",
@@ -694,7 +694,7 @@ export const additionalNursingCarePlans = {
       "id": "hhs-confusion",
       "title": "Acute Confusion",
       "subtitle": "Hyperosmolality-related cerebral dehydration",
-      "priority": "Priority 2 · Neurologic status",
+      "priority": "Suggested priority 2 · Neurologic status",
       "assessment": {
         "subjective": [
           "Ask about new confusion, visual / perceptual changes, or unusual behavior when the patient can respond.",
@@ -762,7 +762,7 @@ export const additionalNursingCarePlans = {
       "id": "hhs-electrolyte",
       "title": "Risk for Electrolyte Imbalance",
       "subtitle": "Large urinary electrolyte losses and treatment-related shifts",
-      "priority": "Priority 3 · Electrolyte monitoring",
+      "priority": "Suggested priority 3 · Electrolyte monitoring",
       "assessment": {
         "subjective": [
           "Ask about weakness, palpitations, muscle cramps, vomiting, and fluid intake when possible.",
