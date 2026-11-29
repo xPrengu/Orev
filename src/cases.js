@@ -51,7 +51,7 @@ export const cases = [
     subtitle: 'Ventricular dysfunction with congestion and reduced perfusion',
     description: 'Trace systolic and diastolic dysfunction, compensatory neurohormonal activation, ventricular remodeling, pulmonary and systemic congestion, and major complications.',
     chapter: 'Brunner & Suddarth, 15th edition — Chapter 25',
-    status: 'Updated map syncing',
+    status: 'Study sections available',
     accent: 'coral',
     icon: 'heart-pulse',
     sections: {
@@ -71,7 +71,7 @@ export const cases = [
     subtitle: 'Insulin deficiency with hyperglycemia and metabolic acidosis',
     description: 'Follow insulin deficiency, counter-regulatory hormones, lipolysis, ketone production, osmotic diuresis, dehydration, electrolyte shifts, and treatment-related risks.',
     chapter: 'Brunner & Suddarth, 15th edition — Chapter 46',
-    status: 'Updated map syncing',
+    status: 'Study sections available',
     accent: 'violet',
     icon: 'activity',
     sections: {
@@ -91,7 +91,7 @@ export const cases = [
     subtitle: 'Severe hyperglycemia, hyperosmolality, and profound dehydration',
     description: 'Understand relative insulin deficiency, persistent hyperglycemia, osmotic diuresis, extreme water loss, hyperosmolality, cerebral dehydration, and neurologic deterioration.',
     chapter: 'Brunner & Suddarth, 15th edition — Chapter 46',
-    status: 'Updated map syncing',
+    status: 'Study sections available',
     accent: 'violet',
     icon: 'activity',
     sections: {
@@ -111,7 +111,7 @@ export const cases = [
     subtitle: 'Progressive loss of renal filtration and regulatory function',
     description: 'Trace persistent renal injury and declining GFR into uremia, fluid and electrolyte retention, anemia, mineral-bone disorder, acidosis, and end-stage kidney disease.',
     chapter: 'Brunner & Suddarth, 15th edition — Chapter 48',
-    status: 'Updated map syncing',
+    status: 'Study sections available',
     accent: 'teal',
     icon: 'stethoscope',
     sections: {
@@ -131,7 +131,7 @@ export const cases = [
     subtitle: 'Secondary brain injury with systemic hypoperfusion and respiratory failure',
     description: 'Connect primary and secondary brain injury, raised intracranial pressure, reduced cerebral perfusion, systemic hypoperfusion, multi-organ dysfunction, and ARDS.',
     chapter: 'Brunner & Suddarth, 15th edition — Chapters 11, 19 and 63',
-    status: 'Updated map syncing',
+    status: 'Study sections available',
     accent: 'coral',
     icon: 'brain',
     sections: {
