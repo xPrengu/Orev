@@ -15,6 +15,7 @@ export default function ImagePanZoom({
   src,
   alt,
   onError,
+  onLoad,
   fullScreen = false,
   hotspots = [],
   coordinateWidth,
@@ -287,10 +288,16 @@ export default function ImagePanZoom({
             src={src}
             alt={alt}
             draggable="false"
-            onLoad={(event) => setImageSize({
-              width: event.currentTarget.naturalWidth,
-              height: event.currentTarget.naturalHeight
-            })}
+            loading="eager"
+            decoding="async"
+            onLoad={(event) => {
+              const size = {
+                width: event.currentTarget.naturalWidth,
+                height: event.currentTarget.naturalHeight
+              };
+              setImageSize(size);
+              onLoad?.(event);
+            }}
             onError={onError}
           />
           {imageSize && coordinateWidth && coordinateHeight && hotspots.length > 0 && (
