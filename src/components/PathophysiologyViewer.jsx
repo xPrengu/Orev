@@ -48,7 +48,12 @@ const minimapColor = (node) => {
 
 const staticImageByCase = {
   mi: '/maps/mi-pathophysiology.jpg',
-  copd: '/maps/copd-pathophysiology.jpg'
+  copd: '/maps/copd-pathophysiology.jpg',
+  chf: '/maps/schf-pathophysiology.jpg',
+  dka: '/maps/dka-pathophysiology.jpg',
+  hhs: '/maps/hhs-pathophysiology.jpg',
+  ckd: '/maps/chronic-renal-failure-pathophysiology.jpg',
+  tbi: '/maps/severe-tbi-mof-ards-pathophysiology.jpg'
 };
 
 export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDisplayMode = 'interactive' }) {
@@ -155,7 +160,29 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
 
   const selectedNode = selectedId ? getMapNode(caseId, selectedId) : null;
   const groups = map?.groups || [];
-  if (!map) return <div className="content-note">No pathophysiology map is available for this case yet.</div>;
+  if (!map) return (
+    <div className="patho-workspace patho-original-only">
+      <div className="patho-map-caption">
+        <div><ImageIcon size={15}/><b>Original case concept map</b><span>Source document view</span></div>
+        <p>This case map is available as an original image. Interactive node explanations will be added in a later pass.</p>
+      </div>
+      {!imageError && staticImageUrl ? (
+        <ImagePanZoom
+          src={staticImageUrl}
+          alt={caseId.toUpperCase() + ' original pathophysiology concept map'}
+          onError={() => setImageError(true)}
+          fullScreen={false}
+        />
+      ) : (
+        <div className="patho-image-needed">
+          <ImageIcon size={25}/>
+          <b>The updated map image has not been synced to the repository yet</b>
+          <p>Expected repository file:</p>
+          <code>public/maps/{staticImageUrl?.replace('/maps/', '') || caseId + '-pathophysiology.jpg'}</code>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div
