@@ -17,5 +17,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Validate Case 06 and 07 PDF hotspots
+        run: npm run validate:case-06-07-hotspots
       - name: Build production site
         run: npm run build
