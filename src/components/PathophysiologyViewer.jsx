@@ -75,8 +75,8 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
         title: hotspot.title || hotspot.label || hotspot.nodeId,
         subtitle: '',
         kind: hotspot.kind || 'path',
-        why: hotspot.description || 'The PDF identifies this node on the original case map.',
-        leadsTo: '',
+        why: hotspot.why || hotspot.description || 'The source map identifies this step; follow the connected arrows to understand its place in the pathway.',
+        leadsTo: hotspot.leadsTo || '',
         source: 'OREV Case ' + (caseNumbers[caseId] || '') + ' pathophysiology PDF, page 1.'
       }
     })),
@@ -336,7 +336,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
           </div>
           {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
           <div className={'node-explanation-grid' + (map.overlayOnly ? ' node-explanation-single' : '')}>
-            {selectedNode.why && <div><span>{map.overlayOnly ? 'PDF NODE EXPLANATION' : 'WHY THIS HAPPENS'}</span><p>{selectedNode.why}</p></div>}
+            {selectedNode.why && <div><span>WHY THIS HAPPENS</span><p>{selectedNode.why}</p></div>}
             {selectedNode.leadsTo && <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>}
           </div>
           {selectedNode.source && <div className="node-source"><b>Source</b><span>{selectedNode.source}</span></div>}
