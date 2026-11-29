@@ -84,16 +84,22 @@ for (const spec of caseSpecs) {
         hotspot.y + hotspot.height > map.height + 0.02) {
       fail(label + ' / ' + id + ': invalid or out-of-bounds hotspot rectangle');
     }
-    if (!hotspot.title && !hotspot.label) fail(label + ' / ' + id + ': missing accessible node label');
-
     if (spec.id === 'mi' || spec.id === 'copd') {
       const node = getMapNode(spec.id, id);
       if (!node) fail(label + ' / ' + id + ': clickable region has no interactive map node');
-      else if (!node.why?.trim() || !node.leadsTo?.trim()) {
-        fail(label + ' / ' + id + ': interactive map node is missing a causal explanation');
+      else {
+        if (!hotspot.title && !hotspot.label && !node.title?.trim()) {
+          fail(label + ' / ' + id + ': missing accessible node label after viewer label resolution');
+        }
+        if (!node.why?.trim() || !node.leadsTo?.trim()) {
+          fail(label + ' / ' + id + ': interactive map node is missing a causal explanation');
+        }
       }
-    } else if (!hotspot.why?.trim() || !hotspot.leadsTo?.trim()) {
-      fail(label + ' / ' + id + ': PDF node is missing a causal explanation');
+    } else {
+      if (!hotspot.title && !hotspot.label) fail(label + ' / ' + id + ': missing accessible node label');
+      if (!hotspot.why?.trim() || !hotspot.leadsTo?.trim()) {
+        fail(label + ' / ' + id + ': PDF node is missing a causal explanation');
+      }
     }
   }
 
