@@ -161,10 +161,15 @@ function CasePage({ diagramMode }) {
         <div className="side-panel-title">IN THIS CASE</div>
         {sectionMeta.map(({ id: key, label, icon: SideIcon }) => <button key={key} onClick={() => setTab(key)} className={'side-section-link ' + (tab === key ? 'selected' : '')}><SideIcon size={16}/><span>{label}</span><ChevronRight size={15}/></button>)}
         <div className="side-reference">
-          <div className="eyebrow">PUBLIC FIGJAM BOARD</div>
-          <p>Open the original editable concept map.</p>
-          <a href={item.figmaUrl} target="_blank" rel="noreferrer">Open public Figma board <ExternalLink size={14}/></a>
-          <a className="side-reference-url" href={item.figmaUrl} target="_blank" rel="noreferrer">{item.figmaUrl}</a>
+          {item.figmaUrl ? <>
+            <div className="eyebrow">PUBLIC FIGJAM BOARD</div>
+            <p>Open the original editable concept map.</p>
+            <a href={item.figmaUrl} target="_blank" rel="noreferrer">Open public Figma board <ExternalLink size={14}/></a>
+            <a className="side-reference-url" href={item.figmaUrl} target="_blank" rel="noreferrer">{item.figmaUrl}</a>
+          </> : <>
+            <div className="eyebrow">ORIGINAL CASE MAP</div>
+            <p>View the uploaded concept-map image in the pathophysiology section.</p>
+          </>}
         </div>
       </aside>
     </div>
