@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Activity, ChevronDown, ChevronUp, Info, Microscope, Pill } from 'lucide-react';
 import { caseLearning } from '../data/caseLearning.js';
+import { additionalCaseLearning } from '../data/additionalCaseLearning.js';
 
 function ReviewCard({ item, index, type, open, onToggle }) {
   return (
@@ -37,7 +38,7 @@ function ReviewCard({ item, index, type, open, onToggle }) {
 }
 
 export default function ReviewSection({ caseId, type }) {
-  const data = caseLearning[caseId]?.[type] || [];
+  const data = caseLearning[caseId]?.[type] || additionalCaseLearning[caseId]?.[type] || [];
   const [open, setOpen] = useState(0);
   const diagnostic = type === 'diagnostics';
   if (!data.length) return <div className="content-note">This review section has not been prepared for this case yet.</div>;
