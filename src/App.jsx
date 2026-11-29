@@ -145,7 +145,7 @@ function CasePage({ diagramMode }) {
         <div className="content-kicker"><PanelIcon size={16}/>{current.label}</div>
         <h2>{titles[tab]}</h2>
         {tab === 'overview' ? (
-          {caseOverview[item.id] ? (
+          caseOverview[item.id] ? (
             <CaseOverview caseId={item.id}/>
           ) : (
             <div className="case-overview">
@@ -154,7 +154,7 @@ function CasePage({ diagramMode }) {
                 {overviewItems.map(([label, description]) => <section className="overview-learning-item" key={label}><span>{label}</span><p>{description}</p></section>)}
               </div>
             </div>
-          )}
+          )
         ) : (
           <p className="content-lead">{item.sections[tab]}</p>
         )}
