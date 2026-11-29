@@ -335,7 +335,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
             <button type="button" className="icon-btn" onClick={() => setSelectedId(null)} aria-label="Close explanation"><X size={17}/></button>
           </div>
           {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
-          <div className="node-explanation-grid">
+          <div className={'node-explanation-grid' + (map.overlayOnly ? ' node-explanation-single' : '')}>
             {selectedNode.why && <div><span>{map.overlayOnly ? 'PDF NODE EXPLANATION' : 'WHY THIS HAPPENS'}</span><p>{selectedNode.why}</p></div>}
             {selectedNode.leadsTo && <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>}
           </div>
