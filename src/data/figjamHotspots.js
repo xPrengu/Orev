@@ -1,3 +1,25 @@
+import { chfPdfHotspots } from './pdfHotspots/chf.js';
+import { dkaPdfHotspots } from './pdfHotspots/dka.js';
+import { hhsPdfHotspots } from './pdfHotspots/hhs.js';
+import { ckdPdfHotspots } from './pdfHotspots/ckd.js';
+import { tbiPdfHotspots } from './pdfHotspots/tbi.js';
+
+const fromPdf = ({ width, height, hotspots }) => ({
+  width,
+  height,
+  hotspots: hotspots.map(([nodeId, x, y, hotspotWidth, hotspotHeight, title, description, kind]) => ({
+    nodeId,
+    x,
+    y,
+    width: hotspotWidth,
+    height: hotspotHeight,
+    title,
+    label: title,
+    description,
+    kind
+  }))
+});
+
 const mi = [
   ['RISK_MOD',1068,414.9,760,210],
   ['RISK_NON',2668,414.9,760,210],
@@ -138,5 +160,10 @@ const copd = [
 
 export const figjamHotspots = {
   mi: { width: 6542, height: 6961.35, hotspots: mi.map(([nodeId,x,y,width,height]) => ({ nodeId,x,y,width,height })) },
-  copd: { width: 4766, height: 6059.63, hotspots: copd.map(([nodeId,x,y,width,height]) => ({ nodeId,x,y,width,height })) }
+  copd: { width: 4766, height: 6059.63, hotspots: copd.map(([nodeId,x,y,width,height]) => ({ nodeId,x,y,width,height })) },
+  chf: fromPdf(chfPdfHotspots),
+  dka: fromPdf(dkaPdfHotspots),
+  hhs: fromPdf(hhsPdfHotspots),
+  ckd: fromPdf(ckdPdfHotspots),
+  tbi: fromPdf(tbiPdfHotspots)
 };
