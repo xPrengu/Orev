@@ -10,6 +10,8 @@ import { cases, plannedCases } from './cases.js';
 import PathophysiologyViewer from './components/PathophysiologyViewer.jsx';
 import ReviewSection from './components/ReviewSection.jsx';
 import NCPReferenceLibrary from './components/NCPReferenceLibrary.jsx';
+import CaseOverview from './components/CaseOverview.jsx';
+import { caseOverview } from './data/caseOverview.js';
 
 const sectionMeta = [
   { id: 'overview', label: 'Overview', icon: BookOpen },
@@ -143,12 +145,16 @@ function CasePage({ diagramMode }) {
         <div className="content-kicker"><PanelIcon size={16}/>{current.label}</div>
         <h2>{titles[tab]}</h2>
         {tab === 'overview' ? (
-          <div className="case-overview">
-            <p className="content-lead">{item.sections.overview}</p>
-            <div className="overview-learning-grid">
-              {overviewItems.map(([label, description]) => <section className="overview-learning-item" key={label}><span>{label}</span><p>{description}</p></section>)}
+          {caseOverview[item.id] ? (
+            <CaseOverview caseId={item.id}/>
+          ) : (
+            <div className="case-overview">
+              <p className="content-lead">{item.sections.overview}</p>
+              <div className="overview-learning-grid">
+                {overviewItems.map(([label, description]) => <section className="overview-learning-item" key={label}><span>{label}</span><p>{description}</p></section>)}
+              </div>
             </div>
-          </div>
+          )}
         ) : (
           <p className="content-lead">{item.sections[tab]}</p>
         )}
