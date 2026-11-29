@@ -6,7 +6,7 @@ This folder stores the original exported concept maps shown in the **Original JP
 
 - `mi-pathophysiology.jpg` — Case 01: Myocardial Infarction
 - `copd-pathophysiology.jpg` — Case 02: COPD Exacerbation
-- `schf-pathophysiology.jpg` — Case 03: Congestive Heart Failure
+- `chf-pathophysiology.jpg` — Case 03: Congestive Heart Failure
 - `dka-pathophysiology.jpg` — Case 04: Diabetic Ketoacidosis
 - `hhs-pathophysiology.jpg` — Case 05: Hyperglycemic Hyperosmolar Syndrome
 - `chronic-renal-failure-pathophysiology.jpg` — Case 06: Chronic Renal Failure / CKD
