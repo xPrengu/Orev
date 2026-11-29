@@ -68,7 +68,7 @@
 .node-type-badge{display:inline-flex;align-items:center;border-radius:30px;padding:5px 8px;background:#f2f0ff;color:#6958c9;font-size:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
 .badge-risk{background:#fcf6df;color:#92742b}.badge-path{background:#fff0f2;color:#a75d6a}.badge-cell{background:#eff2ff;color:#6074a6}.badge-mi{background:#b73e49;color:white}.badge-clinical,.badge-diagnostic{background:#edf5fc;color:#53789e}.badge-medication{background:#edf8f2;color:#548d75}.badge-response{background:#f4effc;color:#8066a8}.badge-complication{background:#fff5e5;color:#9b7533}.badge-ncp{background:#f1efff;color:#7465b8}
 .node-explanation-subtitle{font-size:10px;line-height:1.55;color:#828a99;margin:9px 0 0}
-.node-explanation-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
+.node-explanation-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}.node-explanation-grid.node-explanation-single{grid-template-columns:1fr}
 .node-explanation-grid>div{background:#f8f9fb;border:1px solid #eceef2;border-radius:9px;padding:12px}
 .node-explanation-grid span,.node-source b{font-size:8px;letter-spacing:.1em;font-weight:800;color:#9aa1ae}
 .node-explanation-grid p{font-size:10px;line-height:1.65;color:#677082;margin:7px 0 0}
