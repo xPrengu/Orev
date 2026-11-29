@@ -27,7 +27,7 @@ export const tbiPdfHotspots = {
   ["TBI_023",2315.3,1995.3,203.6,101.5,"SERUM LACTATE / PERFUSION TRENDS","Hyperlactic acidemia suggests inadequate tissue oxygen delivery","diagnostic"],
   ["TBI_024",4580.8,2115.6,480.5,160.8,"↑ PERMEABILITY → INTERSTITIAL / ALVEOLAR EDEMA","Fluid, blood and inflammatory infiltrate enter lung interstitium and alveoli","path"],
   ["TBI_025",2537.2,2118.9,470.2,165.8,"MICROCELLULAR + MACROCELLULAR HYPOPERFUSION","Organ tissues receive insufficient blood / oxygen at both tissue and cellular levels","path"],
-  ["TBI_026",2008.5,2142.3,161.8,122.0,"AIRWAY + OXYGENATION SUPPORT","Secure airway / intubate if unable to protect airway; maintain PaO₂ >","medication"],
+  ["TBI_026",2008.5,2142.3,161.8,122.0,"AIRWAY + OXYGENATION SUPPORT","Secure airway / intubate if unable to protect airway; maintain PaO₂ >90 mm Hg and avoid hypercarbia","medication"],
   ["TBI_027",965.0,2153.6,300.6,175.8,"INTRACRANIAL CONTRIBUTORS","Intracranial hemorrhage • cerebral edema • hyperemia Seizures • vasospasm → increased intracranial blood / tissue volume","path"],
   ["TBI_028",1378.1,2154.8,189.1,80.5,"ABG / SpO₂","Detects hypoxemia and hypercarbia that can worsen secondary brain injury","diagnostic"],
   ["TBI_029",356.5,2173.1,399.0,156.8,"HYPOXEMIA WORSENS SECONDARY BRAIN INJURY","Low arterial oxygen further reduces cerebral oxygen delivery → more neuronal ischemia","path"],
