@@ -57,28 +57,52 @@ const staticImageByCase = {
 };
 
 export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDisplayMode = 'interactive' }) {
-  const map = pathophysiologyMaps[caseId];
+  const pdfMap = figjamHotspots[caseId];
+  const baseMap = pathophysiologyMaps[caseId];
+  const caseNumbers = { chf: '03', dka: '04', hhs: '05', ckd: '06', tbi: '07' };
+  const map = baseMap || (pdfMap ? {
+    title: caseId.toUpperCase(),
+    overlayOnly: true,
+    defaultGroup: 'all',
+    groups: [{
+      id: 'all',
+      label: 'Original case map',
+      description: 'Select any node on the original case map to read its PDF-derived explanation. The clickable regions are aligned to the uploaded one-page PDF.'
+    }],
+    nodes: pdfMap.hotspots.map((hotspot) => ({
+      id: hotspot.nodeId,
+      data: {
+        title: hotspot.title || hotspot.label || hotspot.nodeId,
+        subtitle: '',
+        kind: hotspot.kind || 'path',
+        why: hotspot.description || 'The PDF identifies this node on the original case map.',
+        leadsTo: '',
+        source: 'OREV Case ' + (caseNumbers[caseId] || '') + ' pathophysiology PDF, page 1.'
+      }
+    })),
+    edges: []
+  } : null);
   const workspaceRef = useRef(null);
   const [groupId, setGroupId] = useState(map?.defaultGroup || 'all');
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState('');
-  const [displayMode, setDisplayMode] = useState(defaultDisplayMode);
+  const [displayMode, setDisplayMode] = useState(map?.overlayOnly ? 'image' : defaultDisplayMode);
   const [imageError, setImageError] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [fallbackFullScreen, setFallbackFullScreen] = useState(false);
 
   const staticImageUrl = staticImageByCase[caseId];
-  const imageMap = figjamHotspots[caseId];
+  const imageMap = pdfMap;
   const imageHotspots = useMemo(() => (imageMap?.hotspots || []).map((hotspot) => ({
     ...hotspot,
-    label: getMapNode(caseId, hotspot.nodeId)?.title || hotspot.nodeId
+    label: getMapNode(caseId, hotspot.nodeId)?.title || hotspot.title || hotspot.label || hotspot.nodeId
   })), [caseId, imageMap]);
 
   useEffect(() => {
     setGroupId(map?.defaultGroup || 'all');
     setSearch('');
     setSelectedId(null);
-    setDisplayMode(defaultDisplayMode);
+    setDisplayMode(map?.overlayOnly ? 'image' : defaultDisplayMode);
     setImageError(false);
   }, [caseId, defaultDisplayMode]);
 
@@ -120,8 +144,10 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
   };
 
   const { group, nodes: originalNodes, edges: originalEdges } = useMemo(
-    () => getMapGroup(caseId, groupId),
-    [caseId, groupId]
+    () => map?.overlayOnly
+      ? { group: map.groups[0], nodes: [], edges: [] }
+      : getMapGroup(caseId, groupId),
+    [caseId, groupId, map]
   );
 
   const filteredNodes = useMemo(() => {
@@ -158,7 +184,11 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
     }
   }, [caseId, displayMode, filteredNodes, selectedId, visibleIds]);
 
-  const selectedNode = selectedId ? getMapNode(caseId, selectedId) : null;
+  const selectedNode = selectedId
+    ? (map?.overlayOnly
+      ? map.nodes.find((node) => node.id === selectedId)?.data || null
+      : getMapNode(caseId, selectedId))
+    : null;
   const groups = map?.groups || [];
   if (!map) return (
     <div className="patho-workspace patho-original-only">
@@ -265,8 +295,8 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
         <section className="patho-static-image-view">
           <div className="patho-static-image-header">
             <div>
-              <b>Original FigJam board image</b>
-              <span>This view displays the actual JPG exported from the public FigJam board, not a recreated diagram.</span>
+              <b>{map.overlayOnly ? 'Original case map with clickable PDF nodes' : 'Original FigJam board image'}</b>
+              <span>{map.overlayOnly ? 'Every clickable region is positioned from the matching one-page PDF; select a node to view its explanation.' : 'This view displays the actual JPG exported from the public FigJam board, not a recreated diagram.'}</span>
             </div>
             <a href={sourceUrl} target="_blank" rel="noreferrer">Open public FigJam board <ExternalLink size={13}/></a>
           </div>
@@ -282,6 +312,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
               coordinateWidth={imageMap?.width}
               coordinateHeight={imageMap?.height}
               onSelectHotspot={(nodeId) => setSelectedId(nodeId)}
+              selectedHotspotId={selectedId}
             />
           ) : (
             <div className="patho-image-needed">
@@ -305,15 +336,15 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
           </div>
           {selectedNode.subtitle && <p className="node-explanation-subtitle">{selectedNode.subtitle}</p>}
           <div className="node-explanation-grid">
-            <div><span>WHY THIS HAPPENS</span><p>{selectedNode.why}</p></div>
-            <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>
+            {selectedNode.why && <div><span>{map.overlayOnly ? 'PDF NODE EXPLANATION' : 'WHY THIS HAPPENS'}</span><p>{selectedNode.why}</p></div>}
+            {selectedNode.leadsTo && <div><span>WHAT IT LEADS TO</span><p>{selectedNode.leadsTo}</p></div>}
           </div>
           {selectedNode.source && <div className="node-source"><b>Source</b><span>{selectedNode.source}</span></div>}
         </section>
       )}
       <div className="patho-bottom-links">
         <a href={sourceUrl} target="_blank" rel="noreferrer">Open the public Figma FigJam board <ExternalLink size={13}/></a>
-        <span>Original JPG view uses the exported FigJam image; the interactive view is the separate website map.</span>
+        <span>{map.overlayOnly ? 'PDF-derived hotspot positions stay aligned during zooming, panning and resizing.' : 'Original JPG view uses the exported FigJam image; the interactive view is the separate website map.'}</span>
       </div>
       <div className="patho-legend">
         {Object.entries(kindLabels).map(([kind, label]) => <span key={kind}><i className={'legend-' + kind}/>{label}</span>)}
