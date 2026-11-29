@@ -1,6 +1,6 @@
 export const tbiPdfHotspots = {
-  width: 5668.69,
-  height: 8299.52,
+  width: 5668.69140625,
+  height: 8299.5234375,
   hotspots: [
   ["TBI_001",981.0,347.6,647.9,245.8,"MODIFIABLE RISK FACTORS","Unsafe driving / speeding • driving under alcohol or drugs • failure to use seat belts / restraints Motorcycle / bicycle / skateboard use without a helmet • unsafe contact sports • fall hazards Violence / firearm injury risks • unsafe water activities; preventable infection / aspiration risks in critical care","risk"],
   ["TBI_002",1794.9,347.6,647.9,245.8,"NON-MODIFIABLE RISK FACTORS","Extremes of age: children ≤4 years • adolescents 15–19 years • adults ≥65 years Male sex (higher TBI rates reported in all age groups) • pre-existing chronic illness / reduced physiologic reserve Age, malnutrition and coexisting disease may increase risk of MODS once critically ill","risk"],
