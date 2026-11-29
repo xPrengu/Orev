@@ -49,7 +49,7 @@ const minimapColor = (node) => {
 const staticImageByCase = {
   mi: '/maps/mi-pathophysiology.jpg',
   copd: '/maps/copd-pathophysiology.jpg',
-  chf: '/maps/schf-pathophysiology.jpg',
+  chf: '/maps/chf-pathophysiology.jpg',
   dka: '/maps/dka-pathophysiology.jpg',
   hhs: '/maps/hhs-pathophysiology.jpg',
   ckd: '/maps/chronic-renal-failure-pathophysiology.jpg',
