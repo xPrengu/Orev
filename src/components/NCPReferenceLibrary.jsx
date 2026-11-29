@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, ClipboardList, Info } from 'lucide-react';
 import { nursingCarePlans } from '../data/nursingCarePlans.js';
+import { additionalNursingCarePlans } from '../data/additionalNursingCarePlans.js';
 
 const groupLabels = [
   ['independent', 'Independent'],
@@ -102,7 +103,7 @@ function CarePlanCard({ plan, expanded, onToggle }) {
 }
 
 export default function NCPReferenceLibrary({ caseId }) {
-  const plans = nursingCarePlans[caseId] || [];
+  const plans = [...(nursingCarePlans[caseId] || []), ...(additionalNursingCarePlans[caseId] || [])];
   const [expandedId, setExpandedId] = useState(plans[0]?.id || null);
 
   useEffect(() => {
@@ -121,7 +122,7 @@ export default function NCPReferenceLibrary({ caseId }) {
         <div>
           <div className="eyebrow">GENERAL NURSING CARE PLAN REFERENCE</div>
           <h3>Common nursing problems and what to do</h3>
-          <p>These are prewritten study references based on the assigned nursing text. Review the assessment cues, rationale, interventions, and expected outcomes together.</p>
+          <p>These are structured study references connected to the case map. Review the assessment cues, rationale, interventions, and expected outcomes together.</p>
         </div>
       </div>
       <div className="ncp-reference-note"><Info size={15}/><span>Use these as general guides. The final nursing diagnosis, priorities, interventions, goals, and evaluation must be individualized to the actual patient and current orders.</span></div>
@@ -137,7 +138,7 @@ export default function NCPReferenceLibrary({ caseId }) {
       </div>
       <div className="ncp-reference-footnote">
         <BookOpen size={14}/>
-        <span>Plans are organized in the seven-column format: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation.</span>
+        <span>Plans use the seven-column format: Assessment, Nursing Diagnosis, Scientific Explanation, Planning, Intervention, Rationale, and Evaluation. Priorities marked “case-map priority” follow the supplied map; suggested priorities are a study framework and must be adjusted to the actual patient.</span>
       </div>
     </div>
   );
