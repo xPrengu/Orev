@@ -49,11 +49,11 @@ const minimapColor = (node) => {
 const staticImageByCase = {
   mi: '/maps/mi-pathophysiology.jpg',
   copd: '/maps/copd-pathophysiology.jpg',
-  chf: '/maps/chf-pathophysiology.jpg',
-  dka: '/maps/dka-pathophysiology.jpg',
-  hhs: '/maps/hhs-pathophysiology.jpg',
-  ckd: '/maps/chronic-renal-failure-pathophysiology.jpg',
-  tbi: '/maps/severe-tbi-mof-ards-pathophysiology.jpg'
+  chf: '/maps/chf-pathophysiology.jpg?v=20261130',
+  dka: '/maps/dka-pathophysiology.jpg?v=20261130',
+  hhs: '/maps/hhs-pathophysiology.jpg?v=20261130',
+  ckd: '/maps/chronic-renal-failure-pathophysiology.jpg?v=20261130',
+  tbi: '/maps/severe-tbi-mof-ards-pathophysiology.jpg?v=20261130'
 };
 
 export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDisplayMode = 'interactive' }) {
@@ -168,16 +168,18 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
       </div>
       {!imageError && staticImageUrl ? (
         <ImagePanZoom
+          key={caseId}
           src={staticImageUrl}
           alt={caseId.toUpperCase() + ' original pathophysiology concept map'}
+          onLoad={() => setImageError(false)}
           onError={() => setImageError(true)}
           fullScreen={false}
         />
       ) : (
         <div className="patho-image-needed">
           <ImageIcon size={25}/>
-          <b>The updated map image has not been synced to the repository yet</b>
-          <p>Expected repository file:</p>
+          <b>The original case map could not be loaded</b>
+          <p>Check the image path or deployment cache:</p>
           <code>public/maps/{staticImageUrl?.replace('/maps/', '') || caseId + '-pathophysiology.jpg'}</code>
         </div>
       )}
@@ -269,8 +271,10 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
           </div>
           {!imageError && staticImageUrl ? (
             <ImagePanZoom
+              key={caseId}
               src={staticImageUrl}
               alt={map.title + ' original FigJam board export with clickable nodes'}
+              onLoad={() => setImageError(false)}
               onError={() => setImageError(true)}
               fullScreen={isFullScreen}
               hotspots={imageHotspots}
@@ -282,7 +286,7 @@ export default function PathophysiologyViewer({ caseId, sourceUrl, defaultDispla
             <div className="patho-image-needed">
               <ImageIcon size={25}/>
               <b>The original FigJam JPG has not been added yet</b>
-              <p>Export this board from Figma as a JPG, then upload it to the OREV repository at:</p>
+              <p>The image request failed. Confirm the deployed asset is current at:</p>
               <code>public/maps/{caseId}-pathophysiology.jpg</code>
               <p>Once that file is in the repository, this view will show the exact Figma board image.</p>
               <a href={sourceUrl} target="_blank" rel="noreferrer">Open the board to export it <ExternalLink size={13}/></a>
