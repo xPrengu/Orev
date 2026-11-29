@@ -1,14 +1,19 @@
-# Original FigJam JPG exports
+# Original OREV case-map exports
 
-Place the exported image files in this folder using these exact names:
+This folder stores the original exported concept maps shown in the **Original JPG** view. Keep the original board layout; do not replace these assets with a website-generated redraw.
 
-- `mi-pathophysiology.jpg` — export the full MI FigJam board.
-- `copd-pathophysiology.jpg` — export the full COPD FigJam board.
+## Required filenames
 
-These are the original board exports shown by the website's **Original JPG** switch. Do not replace them with a website-generated redraw.
+- `mi-pathophysiology.jpg` — Case 01: Myocardial Infarction
+- `copd-pathophysiology.jpg` — Case 02: COPD Exacerbation
+- `schf-pathophysiology.jpg` — Case 03: Congestive Heart Failure
+- `dka-pathophysiology.jpg` — Case 04: Diabetic Ketoacidosis
+- `hhs-pathophysiology.jpg` — Case 05: Hyperglycemic Hyperosmolar Syndrome
+- `chronic-renal-failure-pathophysiology.jpg` — Case 06: Chronic Renal Failure / CKD
+- `severe-tbi-mof-ards-pathophysiology.jpg` — Case 07: Severe TBI with Multi-Organ Dysfunction / ARDS
 
-## Export from FigJam
+## Export and update
 
-Open the board, then use **File → Export as → JPG**. Choose a solid background and high quality, then export. Repeat for the other board.
+Export the full map at high quality with a solid background. Keep the filenames above so the website paths remain stable. When revising a case map, replace the existing file in place rather than adding a second copy with a suffix.
 
-Upload both JPGs to this folder in the GitHub repository. The website will serve them from `/maps/mi-pathophysiology.jpg` and `/maps/copd-pathophysiology.jpg`.
+The website serves these files from `/maps/<filename>`.
