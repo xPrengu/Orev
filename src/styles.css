@@ -534,6 +534,7 @@ html[data-reduce-motion="true"] *::after{scroll-behavior:auto!important;animatio
 .image-panzoom-hotspot:hover{fill:rgba(105,88,207,.13);stroke:rgba(105,88,207,.82)}
 .image-panzoom-hotspot:focus{fill:rgba(105,88,207,.16);stroke:#6554c7;stroke-width:3}
 .image-panzoom-hotspot:focus-visible{stroke:#5a49bd;stroke-width:4;stroke-dasharray:4 2}
+.image-panzoom-hotspot.hotspot-selected{fill:rgba(105,88,207,.2);stroke:#6554c7;stroke-width:3;stroke-dasharray:5 3}
 .patho-workspace:fullscreen .image-panzoom-hotspot-layer,
 .patho-fullscreen-fallback .image-panzoom-hotspot-layer{z-index:3}
 
