@@ -60,7 +60,7 @@ function Topbar({ onMenu, onSettings, search, setSearch }) {
 }
 
 function CaseCard({ item }) {
-  const Icon = item.id === 'mi' ? HeartPulse : Wind;
+  const Icon = item.category === 'Cardiovascular' ? HeartPulse : item.category === 'Respiratory' ? Wind : item.category === 'Endocrine' ? Activity : item.category === 'Renal' ? Stethoscope : item.category === 'Neurological / Respiratory' ? Microscope : FolderOpen;
   return <Link to={'/case/' + item.id} className={'case-card accent-' + item.accent}>
     <div className="case-card-top"><div className="case-icon"><Icon size={22}/></div><span className="case-number">CASE {item.number}</span></div>
     <div className="case-card-main"><span className="eyebrow">{item.category}</span><h3>{item.title}</h3><p>{item.description}</p></div>
@@ -98,11 +98,11 @@ function LibraryPage({ search }) {
   const all = [...cases, ...plannedCases.map(item => ({ ...item, id: null, status: 'Not added yet' }))];
   const visible = all.filter(item => (item.title + ' ' + item.category).toLowerCase().includes(search.toLowerCase()) && (subject === 'All subjects' || item.category.includes(subject)));
   return <div className="page">
-    <div className="page-heading-row"><div><div className="eyebrow">OREV CASE CATALOG</div><h1>Case library</h1><p className="page-intro">All 13 assigned cases in one organized place.</p></div><div className="catalog-count"><strong>02</strong> available <b>/ 13</b></div></div>
+    <div className="page-heading-row"><div><div className="eyebrow">OREV CASE CATALOG</div><h1>Case library</h1><p className="page-intro">All 13 assigned cases in one organized place.</p></div><div className="catalog-count"><strong>07</strong> available <b>/ 13</b></div></div>
     <div className="filter-row"><div className="filter-label"><Filter size={16}/>Filter by subject</div><select value={subject} onChange={e => setParams(e.target.value === 'All subjects' ? {} : { subject: e.target.value })}><option>All subjects</option><option>Cardiovascular</option><option>Respiratory</option><option>Endocrine</option><option>Renal</option><option>Gastrointestinal</option><option>Neurological</option></select></div>
     <div className="library-list">{visible.map(item => item.id ? <CaseCard key={item.id} item={item}/> : <div className="planned-card" key={item.number}><div className="planned-num">{item.number}</div><div className="planned-copy"><b>{item.title}</b><span>{item.category}</span></div><span className="not-added">Not added yet</span><LockKeyhole size={16}/></div>)}</div>
     {!visible.length && <EmptySearch query={search}/>}
-    <Footer left="13 assigned cases" right="11 awaiting content development"/>
+    <Footer left="13 assigned cases" right="6 awaiting content development"/>
   </div>;
 }
 
@@ -111,7 +111,7 @@ function CasePage({ diagramMode }) {
   const item = cases.find(c => c.id === id);
   const [tab, setTab] = useState('overview');
   if (!item) return <div className="page not-found"><h1>Case not found</h1><Link to="/library" className="text-link">Return to case library <ArrowRight size={15}/></Link></div>;
-  const Icon = item.id === 'mi' ? HeartPulse : Wind;
+  const Icon = item.category === 'Cardiovascular' ? HeartPulse : item.category === 'Respiratory' ? Wind : item.category === 'Endocrine' ? Activity : item.category === 'Renal' ? Stethoscope : item.category === 'Neurological / Respiratory' ? Microscope : FolderOpen;
   const current = sectionMeta.find(s => s.id === tab);
   const PanelIcon = current.icon;
   const titles = {
@@ -121,19 +121,12 @@ function CasePage({ diagramMode }) {
     medications: 'Medication & medical management',
     ncp: 'General nursing care plan reference'
   };
-  const overviewItems = item.id === 'mi'
-    ? [
-        ['Pathophysiology', 'Follow coronary obstruction, ischemia, cellular injury, and the electrical, pump-failure, thromboembolic, and mechanical complications.'],
-        ['Diagnostics', 'Review the ECG, cardiac biomarkers, coronary angiography, and echocardiography, and what each test helps identify.'],
-        ['Medications', 'Understand antiplatelet and anticoagulant therapy, reperfusion, anti-ischemic treatment, and support for complications.'],
-        ['Nursing care plans', 'Study general plans for cardiac function risk, peripheral perfusion, pain, and anxiety.']
-      ]
-    : [
-        ['Pathophysiology', 'Compare chronic bronchitis and emphysema, then follow airflow limitation, air trapping, V/Q mismatch, and respiratory failure.'],
-        ['Diagnostics', 'Review spirometry, pulse oximetry, ABGs, chest imaging, and signs that suggest a severe exacerbation.'],
-        ['Medications', 'Understand acute bronchodilators, corticosteroids, antibiotics when indicated, oxygen, ventilatory support, and maintenance therapy.'],
-        ['Nursing care plans', 'Study general plans for gas exchange, airway clearance, self-management, and activity tolerance.']
-      ];
+  const overviewItems = [
+    ['Pathophysiology', item.sections.pathophysiology],
+    ['Diagnostics', item.sections.diagnostics],
+    ['Medications', item.sections.medications],
+    ['Nursing care plans', item.sections.ncp]
+  ];
   return <div className="page case-page">
     <Link to="/library" className="back-link"><ArrowLeft size={15}/>Back to case library</Link>
     <div className={'case-hero accent-' + item.accent}>
